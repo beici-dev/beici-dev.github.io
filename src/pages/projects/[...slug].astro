@@ -35,15 +35,15 @@ const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/c
         <span class="lang-en">{d.tagline}</span>
         <span class="lang-zh">{zhProject?.data.tagline ?? d.tagline}</span>
       </p>
-      {d.topics.length > 0 && <p class="topics-line">Topics: {d.topics.join(", ")}</p>}
+      {d.topics.length > 0 && <p class="topics-line"><span class="lang-en">Topics</span><span class="lang-zh">主题</span>: {d.topics.join(", ")}</p>}
       <dl class="meta">
-        <div><dt>status</dt><dd><span class:list={["status-dot", d.status]}></span>{d.status}</dd></div>
-        {d.version && <div><dt>version</dt><dd>{d.version}</dd></div>}
-        {d.tests !== undefined && <div><dt>tests</dt><dd>{d.tests}</dd></div>}
+        <div><dt><span class="lang-en">status</span><span class="lang-zh">状态</span></dt><dd><span class:list={["status-dot", d.status]}></span>{d.status}</dd></div>
+        {d.version && <div><dt><span class="lang-en">version</span><span class="lang-zh">版本</span></dt><dd>{d.version}</dd></div>}
+        {d.tests !== undefined && <div><dt><span class="lang-en">tests</span><span class="lang-zh">测试</span></dt><dd>{d.tests}</dd></div>}
         {d.doi && <div><dt>doi</dt><dd><a href={`https://doi.org/${d.doi}`}>{d.doi}</a></dd></div>}
         {gh && <div><dt>github</dt><dd>★ {gh.stars} · forks {gh.forks} · issues {gh.open_issues}</dd></div>}
-        {gh?.pushed_at && <div><dt>pushed</dt><dd>{gh.pushed_at.slice(0, 10)}</dd></div>}
-        <div><dt>repo</dt><dd><a href={d.repo}>github ↗</a></dd></div>
+        {gh?.pushed_at && <div><dt><span class="lang-en">pushed</span><span class="lang-zh">最近推送</span></dt><dd>{gh.pushed_at.slice(0, 10)}</dd></div>}
+        <div><dt><span class="lang-en">repo</span><span class="lang-zh">仓库</span></dt><dd><a href={d.repo}>github ↗</a></dd></div>
       </dl>
     </header>
     <div class="project-body">
