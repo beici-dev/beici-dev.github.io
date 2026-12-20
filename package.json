@@ -6,11 +6,21 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:html": "html-validate \"dist/**/*.html\"",
+    "check:a11y": "node scripts/a11y-check.mjs",
+    "check:links": "linkinator ./dist --recurse --skip \"mailto:\" --skip \"https://github.com\" --skip \"https://beici-dev.github.io\" --skip \"https://doi.org\" --silent",
+    "check": "npm run build && npm run check:html && npm run check:a11y && npm run check:links"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@axe-core/puppeteer": "^4.14.1",
+    "html-validate": "^11.29.0",
+    "linkinator": "^8.1.0",
+    "puppeteer-core": "^26.3.0"
   }
 }
