@@ -1,6 +1,6 @@
 ---
 title: cd-isotope
-tagline: "Cd 双稀释剂约简骨架。"
+tagline: "A testable skeleton for cadmium double-spike reduction."
 repo: https://github.com/beici-dev/cd-isotope
 status: toolkit
 language: Python
@@ -9,22 +9,18 @@ order: 6
 tests: 14
 ---
 
-## 它解决什么问题
+## Scientific context
 
-Cd 同位素双稀释剂约简的骨架：把原始比值、稀释剂配比与仪器分馏校正组织成可测试的步骤，而不是一张一次性表格。
+Cadmium has several stable isotopes, and double-spike reduction is the standard route to mass-bias-corrected ratios. The reduction is easy to perform once in a spreadsheet and difficult to reproduce later. cd-isotope provides a testable skeleton in which the raw ratios, the double-spike composition and the fractionation correction are explicit steps rather than ad hoc cells.
 
-## 使用
+## Implementation
 
-见仓库 README 的示例与 `tests/`；14 个测试覆盖约简步骤与边界情况。
+The repository contains the reduction steps and fourteen tests that cover the individual steps and their boundary conditions.
 
-## 应用场景
+## Applications
 
-- Cd 同位素比值约简的教学与复现。
-- 扩展到其他双稀释剂体系时作为骨架。
-- 检查约简中的分母、指数与质量偏倚参数。
+The project is intended for teaching and reproducing cadmium isotope reduction, as a starting point for other double-spike systems, and as a check of the denominators, exponents and mass-bias parameters used in a reduction.
 
-## 边界
+## Limitations
 
-- 是骨架，不是完整的产线约简软件。
-- 不包含仪器控制或峰积分。
-- 真实样品约简仍需要标准物质与实验室校准。
+It is a skeleton rather than a production reduction package. It does not control the instrument, integrate peaks, or replace the reference materials and laboratory calibration required for real samples.

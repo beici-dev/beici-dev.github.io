@@ -10,25 +10,23 @@ const recent = Object.entries(repoData.repos)
   .filter(([, r]) => r.pushed_at)
   .sort((a, b) => b[1].pushed_at.localeCompare(a[1].pushed_at))
   .slice(0, 5);
-const latest = Object.values(repoData.repos)
-  .map((r) => r.pushed_at)
-  .filter(Boolean)
-  .sort()
-  .at(-1)
-  ?.slice(0, 10);
+const latest = recent[0]?.[1].pushed_at?.slice(0, 10);
 ---
 <Base>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">research software · geoscience · open data</p>
-      <h1>可验证的<br /><span class="h1-indent">地学计算。</span></h1>
+      <p class="eyebrow">Open-source research software for geochemistry and sedimentology</p>
+      <h1>Verifiable computation<br /><span class="h1-indent">for geochemical data.</span></h1>
       <p class="lede">
-        数字有出处，模型有边界，数据有来源。这里是 <span class="nowrap">beici-dev</span> 的项目索引：
-        从科研审计工具到锂黏土文献库，每一个仓库都带着自己的证据。
+        This site documents research software developed by <span class="nowrap">beici-dev</span>{" "}
+        for the analysis of geochemical and sedimentological data. The projects cover literature
+        compilation, compositional statistics, spatial evaluation, isotope reduction and manuscript
+        auditing; each project page states its intended use, its applications and the conditions
+        under which it should not be used.
       </p>
       <p class="hero-links">
-        <a class="button" href="/projects/">浏览项目</a>
-        <a href="/research/">研究方向 →</a>
+        <a class="button" href="/projects/">Browse the projects</a>
+        <a href="/research/">Research direction →</a>
       </p>
       <p class="activity mono">{repoCount} public repositories · last push {latest}</p>
     </div>
@@ -45,14 +43,17 @@ const latest = Object.values(repoData.repos)
         </dl>
         <p class="specimen-foot mono">github.com/beici-dev/assay</p>
       </div>
-      <p class="creed">每一行都有来源。分母诚实。不猜。</p>
+      <p class="creed">
+        Reported values are traceable to their sources, evaluation denominators are reported in
+        full, and quantities that cannot be determined are left missing rather than imputed.
+      </p>
     </aside>
   </section>
 
   <section class="section">
     <div class="section-head">
       <h2>Selected</h2>
-      <a href="/projects/">全部 →</a>
+      <a href="/projects/">All projects →</a>
     </div>
     <ol class="selected">
       {featured.map((p, i) => (
@@ -70,7 +71,7 @@ const latest = Object.values(repoData.repos)
 
   <section class="section">
     <div class="section-head">
-      <h2>Recent pushes</h2>
+      <h2>Recent activity</h2>
       <span>github</span>
     </div>
     <ul class="ledger">

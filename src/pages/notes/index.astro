@@ -5,7 +5,7 @@ import { getCollection } from "astro:content";
 const notes = (await getCollection("notes")).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<Base title="Notes" description="beici-dev 的技术笔记与发布记录。">
+<Base title="Notes" description="Technical notes and release records from beici-dev.">
   <header class="page-head">
     <p class="eyebrow">writing</p>
     <h1>Notes</h1>

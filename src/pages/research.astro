@@ -4,35 +4,35 @@ import Base from "../layouts/Base.astro";
 const areas = [
   {
     n: "01",
-    title: "同位素地球化学",
-    body: "Cd 双稀释剂约简、Li 同位素、质量偏倚与不确定度传播。关注一个比值从仪器到论文的每一步是否可追溯。",
+    title: "Isotope geochemistry",
+    body: "Reduction of cadmium double-spike data, lithium isotope systematics, mass bias and uncertainty propagation. The recurring question is whether each step from instrument signal to a published ratio is traceable and reproducible.",
     links: [["cd-isotope", "cd-isotope"], ["beici-core", "beici-core"], ["assay", "assay"]],
   },
   {
     n: "02",
-    title: "沉积学与成分数据",
-    body: "物源混合、黏土矿物组成、粒度统计。成分数据用对数比处理，而不是对原始比例做统计。",
+    title: "Sedimentology and compositional data",
+    body: "Sediment provenance, clay mineral assemblages and grain-size statistics. Compositional observations are analysed on log-ratio scales rather than as raw proportions, because the latter induce spurious correlation through closure.",
     links: [["sedmix", "sedmix"], ["coda-lite", "coda-lite"], ["clay-xrd", "clay-xrd"]],
   },
   {
     n: "03",
-    title: "锂矿与关键矿产",
-    body: "碳酸盐黏土型锂矿与盐湖锂的文献数据、品位对比和空间预测。每条记录保留来源与证据等级。",
+    title: "Lithium and critical minerals",
+    body: "Compilation of lithium grades from carbonate-hosted clay deposits and salt-lake settings, comparison across deposits, and spatial prediction. Every record retains its source and an explicit evidence level.",
     links: [["li-clay-db", "li-clay-db"], ["mapcheck", "mapcheck"]],
   },
   {
     n: "04",
-    title: "可验证计算",
-    body: "数字闸门、claim 审计、确定性基准与流水线状态。目标不是更快地产出，而是在数字没有出处时拒绝产出。",
+    title: "Verifiable computation",
+    body: "Number gates, claim audits, deterministic benchmarks and pipeline state. The objective is not faster production of results but refusal to produce them when a number has no provenance.",
     links: [["assay", "assay"], ["mapcheck", "mapcheck"], ["beici-core", "beici-core"]],
   },
 ];
 ---
-<Base title="Research" description="beici-dev 的研究方向：同位素地球化学、沉积学、锂矿与可验证计算。">
+<Base title="Research" description="Research directions: isotope geochemistry, sedimentology, lithium resources and verifiable computation.">
   <header class="page-head">
     <p class="eyebrow">direction</p>
     <h1>Research</h1>
-    <p class="lede">四个相互咬合的方向；每个方向都由公开仓库支撑。</p>
+    <p class="lede">Four interlocking directions, each supported by public repositories.</p>
   </header>
   <section class="section">
     <div class="research-list">

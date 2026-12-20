@@ -82,7 +82,7 @@ a:hover { text-decoration-color: var(--accent); }
 
 .mono { font-family: var(--mono); }
 .nowrap { white-space: nowrap; }
-.h1-indent { padding-left: 0.85em; }
+.h1-indent { padding-left: 0.4em; }
 
 ::selection { background: var(--accent); color: var(--paper); }
 
@@ -191,9 +191,9 @@ main {
 h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(3rem, 8.2vw, 6.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   margin: 0 0 32px;
 }

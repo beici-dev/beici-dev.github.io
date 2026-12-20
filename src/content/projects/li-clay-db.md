@@ -1,6 +1,6 @@
 ---
 title: li-clay-db
-tagline: "碳酸盐黏土型锂矿的文献数据库：每一行都有来源。"
+tagline: "A sourced literature database of lithium grades in carbonate-hosted clay deposits, with an explicit evidence level for every record."
 repo: https://github.com/beici-dev/li-clay-db
 status: active
 language: Python
@@ -9,49 +9,43 @@ featured: true
 order: 2
 ---
 
-## 它解决什么问题
+## Scientific context
 
-锂黏土文献里的品位分散在摘要、表格、图件和报告里，单位混用（Li ppm / Li2O wt%），很多数字没有来源。这个库只收录能给出 source 的值，并显式标注证据等级：`abstract` / `table` / `figure` / `report` / `unverified`。
+Lithium grades for clay-type deposits are dispersed across abstracts, tables, figures and reports, and are reported in incompatible units (Li ppm versus Li2O wt%). Many records cannot be traced to a primary source. The database admits only values for which a source is available and records an explicit evidence level for each: `abstract`, `table`, `figure`, `report` or `unverified`.
 
-## 数据格式
+## Data model
 
-`data/seed.jsonl` 每行一条记录：
+`data/seed.jsonl` contains one JSON object per line:
 
 ```json
 {"deposit": "Thacker Pass", "region": "McDermitt caldera, Nevada", "country": "US",
  "li_ppm": 2900, "evidence": "report", "source": "https://...", "notes": "242 Mt @ 0.29% Li"}
 ```
 
-字段：`deposit`、`region`、`country`、`material`、`li_ppm`、`li_ppm_max`、`li2o_wt`、`method`、`evidence`、`source`、`notes`。
+Fields: `deposit`, `region`, `country`, `material`, `li_ppm`, `li_ppm_max`, `li2o_wt`, `method`, `evidence`, `source` and `notes`.
 
-## 使用
+## Usage
 
 ```bash
 PYTHONPATH=src python3 -m li_clay_db validate data/seed.jsonl --out data/processed/seed.csv
 ```
 
-全文工作流：
+The full-text workflow is implemented in two scripts:
 
 ```bash
-# 1) 按 DOI 找开放获取位置（OpenAlex，无需 key）
+# Locate open-access copies by DOI (OpenAlex; no key required)
 python3 scripts/find_fulltext.py --seed data/seed.jsonl
 
-# 2) 抓取全文、缓存，并抽取 Li 数值候选
+# Retrieve the text, cache it, and extract lithium candidates
 python3 scripts/fulltext.py 10.31035/cg2022054
 ```
 
-`fulltext.py` 只给候选（行号 + 上下文 + 单位），不自动入库；人工核验后才写进 `seed.jsonl`。
+`fulltext.py` returns candidates with a line number, surrounding context and unit; it does not insert records. Values are added to `seed.jsonl` only after manual verification against the source.
 
-## 应用场景
+## Applications
 
-- 做锂黏土综述时，按证据等级比较不同矿床的品位。
-- 为空间预测或机器学习准备带来源与不确定度的 AI-ready 数据集。
-- 把“摘要级数字”和“表格级数字”分开，避免在论文里混用。
-- 检查 Li2O 与 Li 的换算是否一致（`li_ppm_derived` 会标出派生值）。
+The database supports literature reviews that compare deposits at a stated evidence level, the construction of provenance-aware datasets for spatial or machine-learning models, and checks of unit conversion between Li and Li2O (the derived value is reported separately as `li_ppm_derived`).
 
-## 边界
+## Limitations
 
-- 只收公开数据；组内数据默认不进这个库。
-- 摘要级数字可能与原文表格不一致。
-- 不同论文的消解方式、全岩 vs 黏土组分不可直接比较。
-- 这不是资源量估算，也不做地质解释。
+Only public data are included. Abstract-level values may disagree with the tables of the same paper, and analytical methods differ across studies, so whole-rock and clay-fraction values are not directly comparable. The database is not a resource estimate and provides no geological interpretation.

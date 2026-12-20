@@ -1,6 +1,6 @@
 ---
 title: sedmix
-tagline: "沉积物来源混合反演。"
+tagline: "Source-mixing inversion for sediments that combines elemental concentrations with isotope compositions."
 repo: https://github.com/beici-dev/sedmix
 status: active
 language: Python
@@ -9,11 +9,27 @@ order: 8
 tests: 15
 ---
 
-## 它解决什么问题
+## Scientific context
 
-沉积物是多个来源端元的混合。sedmix 做来源混合反演：给定端元与样品组成，估计各来源的贡献，并保留约束。
+Sediments are mixtures of sources, and elemental concentrations and isotope compositions constrain the contributions differently. sedmix estimates source mass fractions from end-member compositions under simplex constraints.
 
-## 接口
+## Mathematical formulation
+
+For mass fractions `w` with `Σw = 1` and `w ≥ 0`, element concentrations mix linearly:
+
+```
+Σ_j w_j C_j = C_sample
+```
+
+Isotope compositions are weighted by `w_j C_j`:
+
+```
+δ_mix = Σ_j w_j C_j δ_j / Σ_j w_j C_j
+```
+
+For a given `δ_sample` this remains linear in `w`, so an exact least-squares solution under the simplex constraints is available without iteration. The common linear approximation `δ_mix = Σ w_j δ_j` is the special case in which all `C_j` are equal, and is available with `linear=True` for comparison. The solver enumerates active sets: for each subset of end-members it solves the KKT system with `Σw = 1`, checks non-negativity and retains the solution with the smallest residual.
+
+## Usage
 
 ```python
 from sedmix import EndMember, solve, uncertainty
@@ -25,34 +41,17 @@ sources = [
 ]
 sample = {"Li": 32.0, "d7Li": 5.8, "Cd": 0.11, "d114Cd": 0.25}
 
-fit = solve(sample, sources)          # fit.weights, fit.rms
-print(fit.weights)
-print(uncertainty(sample, sources, {"Li": 1.0, "d7Li": 0.2, "Cd": 0.01, "d114Cd": 0.02}, n=200, seed=0))
+fit = solve(sample, sources)
+print(fit.weights, fit.rms)
+
+sigma = {"Li": 1.0, "d7Li": 0.2, "Cd": 0.01, "d114Cd": 0.02}
+print(uncertainty(sample, sources, sigma, n=200, seed=0))
 ```
 
-## 混合方程
+## Applications
 
-质量分数 `w` 满足 `Σw = 1`、`w ≥ 0`。元素按质量守恒线性混合：
+The tool is intended for provenance studies of river, aeolian and marine sediments, for tracing the sources of mineral or elemental assemblages, and for assessing how sensitive a conclusion is to the choice of end-members.
 
-```
-Σ_j w_j C_j = C_sample
-```
+## Limitations
 
-同位素 δ 值以 `w_j C_j` 为权重：
-
-```
-δ_mix = Σ_j w_j C_j δ_j / Σ_j w_j C_j
-```
-
-对给定 `δ_sample` 这仍是线性的，所以在单纯形约束下做精确最小二乘即可；`linear=True` 可退回常见的 `δ_mix = Σ w_j δ_j` 近似做对照。求解用有效集枚举，15 个测试覆盖权重回收、单纯形约束、锥外样品与蒙特卡洛可复现性。
-
-## 应用场景
-
-- 物源分析：河流、风尘、海洋沉积物的端元贡献。
-- 示踪矿物或元素组合的来源。
-- 校验端元选择对结果的影响。
-
-## 边界
-
-- 结果依赖端元是否合理；端元错了，反演只是数学上好看。
-- 不是年代学，也不直接给搬运路径。
+The result depends on the end-members. If they are wrong, the inversion is mathematically clean but geologically meaningless. It is not a geochronological method and does not infer transport pathways.

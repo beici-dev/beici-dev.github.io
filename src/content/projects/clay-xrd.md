@@ -1,6 +1,6 @@
 ---
 title: clay-xrd
-tagline: "黏土 XRD 峰识别：从图谱到矿物相。"
+tagline: "Peak identification and mineral interpretation for clay X-ray diffraction patterns."
 repo: https://github.com/beici-dev/clay-xrd
 status: active
 language: Python
@@ -9,29 +9,43 @@ order: 7
 tests: 14
 ---
 
-## 它解决什么问题
+## Scientific context
 
-黏土 XRD 图谱峰多、重叠严重，手工识别慢且依赖经验。clay-xrd 把峰识别做成可测试的步骤，输出候选矿物相与置信信息。
+Clay minerals give overlapping reflections, and identification from an oriented mount depends on d-spacing, sample treatment (air-dried, ethylene glycol, heated) and relative intensities. Manual interpretation is slow and operator-dependent. clay-xrd implements peak detection, d-spacing conversion and phase matching as separate, testable steps.
 
-## 接口
+## Implementation
 
-| 函数 | 作用 |
+| Function | Purpose |
 | --- | --- |
-| `d_spacing(two_theta)` | Bragg 定律（Cu Kα）：2θ → d 值 |
-| `two_theta_from_d(d)` | 反向换算 |
-| `find_peaks(x, y, min_prominence=0.02)` | 局部极大值 + prominence 过滤 |
-| `identify(d_values, treatment)` | 按参考表匹配（air / glycol / heated） |
-| `smectite_expansion(air_d, glycol_d)` | 乙二醇处理前后的峰移 |
+| `d_spacing(two_theta)` | Bragg's law for Cu Kα: 2θ to d |
+| `two_theta_from_d(d)` | The inverse conversion |
+| `find_peaks(x, y, min_prominence=0.02)` | Local maxima with prominence filtering |
+| `identify(d_values, treatment)` | Match against reference spacings (air, glycol, heated) |
+| `smectite_expansion(air_d, glycol_d)` | Peak shift after ethylene glycol treatment |
 
-合成图谱的峰回收写在测试里：给定 15 / 10 / 7.15 / 4.26 / 3.34 Å 的峰，`find_peaks` 能找回它们，`identify` 能给出 smectite、illite、kaolinite、quartz。14 个测试覆盖峰位、换算、膨胀判断与这条端到端路径。
+A synthetic pattern with peaks at 15, 10, 7.15, 4.26 and 3.34 Å is recovered by the test suite, which also verifies the resulting mineral assignment. Fourteen tests cover peak positions, conversion, expansion behaviour and this end-to-end case.
 
-## 应用场景
+## Usage
 
-- 定向片、乙二醇饱和片、加热片的矿物相识别。
-- 批量样品的初步筛选，再交给定量方法（如 Rietveld）。
-- 与 coda-lite 联用，把矿物组成当作成分数据处理。
+```bash
+python3 -m clay_xrd pattern.csv --treatment glycol
+```
 
-## 边界
+The CSV file requires two columns, `two_theta,intensity`.
 
-- 峰识别不是定量；重叠峰与择优取向仍需专家判断。
-- 需要合理的图谱预处理（背景、峰形）。
+```python
+from clay_xrd import find_peaks, identify, smectite_expansion
+
+peaks = find_peaks(two_theta, intensity)
+print([(p.d, p.prominence) for p in peaks])
+print(identify([p.d for p in peaks], "air"))
+print(smectite_expansion([15.0, 10.0], [17.0, 10.0]))  # 2.0
+```
+
+## Applications
+
+The package is used for phase identification on oriented, glycolated and heated mounts, for screening large sample sets before quantitative analysis such as Rietveld refinement, and in combination with coda-lite when mineral proportions are treated as compositional data.
+
+## Limitations
+
+The method is not quantitative: it performs no Rietveld refinement, full-pattern fitting or relative abundance estimation. Reference d-spacings are common indicative values rather than an exhaustive IMA list, and the 7 Å ambiguity between kaolinite and chlorite requires heated treatment. Instrument zero offset, sample displacement and preferred orientation are not corrected, and prominence is an approximation.

@@ -45,7 +45,7 @@ const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/c
       </div>
       <aside class="project-aside">
         {toc.length > 1 && (
-          <nav class="toc" aria-label="本页目录">
+          <nav class="toc" aria-label="On this page">
             <p class="mono">on this page</p>
             <ol>
               {toc.map((h) => (
@@ -64,7 +64,7 @@ const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/c
         </div>
       </aside>
     </div>
-    <nav class="project-nav" aria-label="相邻项目">
+    <nav class="project-nav" aria-label="Adjacent projects">
       {prev ? (
         <a href={`/projects/${prev.id}/`}><span class="mono">← previous</span><strong>{prev.data.title}</strong></a>
       ) : <span />}

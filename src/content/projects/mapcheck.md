@@ -1,6 +1,6 @@
 ---
 title: mapcheck
-tagline: "空间预测的诚实评估：先拿走地面，再看分数。"
+tagline: "Evaluation utilities for spatial predictions that report random and blocked cross-validation side by side."
 repo: https://github.com/beici-dev/mapcheck
 status: active
 language: Python
@@ -10,11 +10,15 @@ order: 3
 tests: 14
 ---
 
-## 它解决什么问题
+## Scientific context
 
-空间数据几乎总有空间自相关，正例又少。随机交叉验证会把“记得地图”当成“预测能力”，AUC 被夸大。mapcheck 提供空间分块 CV、缓冲带、随机对照，以及一次性的审计报告。
+Spatial data are almost always autocorrelated and positive cases are rare. Under random cross-validation a model can appear to predict well because test samples have near neighbours in the training set; the resulting AUC is inflated relative to performance on held-out regions. mapcheck provides blocked spatial folds, buffered training sets, random controls and a single audit report that places the two estimates side by side.
 
-## 使用
+## Implementation
+
+The package reports AUC and Brier scores, calibration tables with expected calibration error, top-k lift and threshold selection (F1 or Youden). `audit` returns random AUC, blocked AUC, their difference, the block size used, and the number of scored and total samples. Folds that cannot be trained are left empty and counted in `n_total` rather than removed.
+
+## Usage
 
 ```python
 from mapcheck import LogisticRegression, audit, lift, calibration
@@ -28,17 +32,12 @@ print(lift(y, oof_proba, fractions=(0.1,)))
 print(calibration(y, oof_proba, n_bins=10))
 ```
 
-任何有 `fit(X, y)` 与 `predict_proba(X)` 的对象都可以替换内置模型。
+Any object with `fit(X, y)` and a two-column `predict_proba(X)` can replace the built-in models.
 
-## 应用场景
+## Applications
 
-- 化探异常与成矿远景图：报告随机 CV 与空间 CV 的差值，而不是只报最好看的 AUC。
-- 遥感分类 / 土地覆盖：测试点离训练点太近时，先缓冲。
-- 任何“位置就是特征”的预测：比较 `block_km` 的敏感性。
-- 论文审稿：用 `n_scored` 与 `n_total` 检查分母是否被藏掉。
+Typical uses are prospectivity maps and geochemical anomaly models, land-cover classification, and any prediction in which location is a feature. Reporting both estimates is also useful during review, where the scored denominator often reveals an evaluation that was less demanding than it appeared.
 
-## 边界
+## Limitations
 
-- 不建模、不画图、不做地质解释。
-- 除 numpy 外零依赖。
-- 正例极少时结果本身也会不稳定；它把分母摊开，而不是给一个确定答案。
+The package does not model, plot or interpret geological data. It depends only on numpy. When positives are very few, both estimates are unstable; the report exposes the denominator rather than resolving that instability.

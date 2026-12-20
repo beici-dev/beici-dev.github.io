@@ -1,6 +1,6 @@
 ---
 title: assay
-tagline: "一个会拒绝出稿的科研工作流。"
+tagline: "An audit layer that binds every numerical claim in a manuscript to a result file and returns a single checkable verdict."
 repo: https://github.com/beici-dev/assay
 status: active
 version: v0.2.1
@@ -12,62 +12,42 @@ order: 1
 tests: 15
 ---
 
-## 它解决什么问题
+## Scientific context
 
-AI 可以快速生成论文和代码，但“看起来对”的数字不是可验证的数字。assay 把四个独立工具编进同一条流程，对论文项目做一次化验：
+Manuscripts prepared with the assistance of large language models can contain numerical claims that appear plausible but cannot be traced to any result file. Four failure modes recur in practice: values drift between drafts and result files; a claim is arithmetically correct yet omits the validation scheme that produced it; benchmark scores depend on a language-model judge that cannot be reproduced; and failed runs are silently removed from the denominator. Assay is concerned with the audit of such claims rather than with their generation.
 
-- 正文里的每个小数是否由结果文件渲染（claimforge）
-- claim 的叙述是否与数字一致（sciagent）
-- 模型在确定性任务上的表现（geoveribench，无 LLM 裁判）
-- 流水线阶段是否齐全（op1-pipeline）
+## Implementation
 
-一次运行输出统一的 `assay-verdict.json`：每个阶段的状态、退出码、耗时和输出尾部。跳过阶段必须写明理由。
+Assay is an orchestration layer that composes four independent verification components behind a single protocol. The number gate requires every decimal in the manuscript to be rendered from a named slot in a result file (claimforge). The claim auditor checks numerical provenance and the consistency of the surrounding narrative (sciagent). The deterministic benchmark evaluates geoscience micro-tasks without a language-model judge (geoveribench). The pipeline stage reads research state and gate verdicts (op1-pipeline). Each stage returns `pass`, `fail` or `skip`, and a skipped stage must carry both a reason and a remedy. The aggregate verdict is `PASS` when all stages pass, `REJECT` when any stage fails, and `PARTIAL` when passes are mixed with skips.
 
-## 使用
+## Usage
 
 ```bash
 git clone https://github.com/beici-dev/assay
 cd assay
 
-./assay status                 # 本机有哪些组件可用
-./assay init ./my-paper        # 新建论文项目骨架
+./assay status
+./assay init ./my-paper
 ASSAY_SCIAGENT_DIR=/path/to/sciagent ./assay verify ./my-paper
-./assay bench                  # 校验 14 个审计案例
-./assay geobench list          # 地学确定性任务
+./assay bench
+./assay geobench list
 ```
 
-| 命令 | 作用 |
+| Command | Function |
 | --- | --- |
-| `assay init <dir>` | 新建论文项目骨架 |
-| `assay status` | 组件可用性 |
-| `assay verify [dir]` | 完整化验，写出 verdict |
-| `assay bench` | 审计基准：校验或给审计器打分 |
-| `assay geobench` | 地学微任务基准 |
-| `assay pipeline` | 读取流水线阶段状态 |
+| `assay init <dir>` | Create a manuscript project skeleton |
+| `assay status` | Report component availability |
+| `assay verify [dir]` | Run the full audit and write the verdict |
+| `assay bench` | Validate the audit benchmark, or score an auditor |
+| `assay geobench` | Run the deterministic geoscience benchmark |
+| `assay pipeline` | Read pipeline stage state |
 
-退出码：`0` 无失败（PASS / PARTIAL），`1` 有 REJECT，`2` 用法错误。
+The exit code is 0 for `PASS` or `PARTIAL`, 1 for `REJECT`, and 2 for usage errors, which allows the audit to serve as a continuous-integration gate.
 
-## 应用场景
+## Applications
 
-- **投稿前自查**：正文数字与 `results/` 是否一一对应，图里的值是否来自同一份结果。
-- **审计 AI 生成的草稿**：不信任生成器，只信任可追溯的绑定。
-- **CI 闸门**：在论文仓库里跑 `assay verify`，失败就不允许合并或发布。
-- **方法教学**：把“分母诚实、跳过有理由、基准无 LLM 裁判”做成可运行的反例集。
+Assay is intended for pre-submission checks of numerical claims, for the audit of machine-generated drafts, for continuous-integration gates in manuscript repositories, and for teaching the distinction between provenance and truth.
 
-## 边界
+## Limitations
 
-- 数字闸门证明**出处**，不证明结论为真。
-- 基准测的是**该不该拒绝**，不是模型有多聪明。
-- assay 是编排层，不包含四个组件的实现；运行时需要它们各自的仓库。
-
-## 图件
-
-<figure>
-  <img src="/figures/assay-arch.png" alt="Assay 架构：claimforge、sciagent、geoveribench、op1-pipeline 四个组件编排成一个 verdict" />
-  <figcaption>四个独立组件保留各自仓库与许可证，Assay 只负责编排与 verdict 协议。</figcaption>
-</figure>
-
-<figure>
-  <img src="/figures/assay-bench.png" alt="Assay 审计基准的 14 个对抗案例结果" />
-  <figcaption>审计基准：14 个案例测“该不该拒绝”，误杀案例保留并记为已知问题。</figcaption>
-</figure>
+The number gate establishes provenance, not correctness. The benchmark measures the ability to refuse, not the capability of a model. Assay is an orchestration layer and does not implement the four components it invokes.

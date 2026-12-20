@@ -1,6 +1,6 @@
 ---
 title: geochem-project-template
-tagline: "地学项目模板：从第一天就有结构、测试与来源说明。"
+tagline: "A project template that establishes a reproducible structure, tests and source documentation from the first commit."
 repo: https://github.com/beici-dev/geochem-project-template
 status: toolkit
 language: Python
@@ -9,21 +9,18 @@ order: 10
 tests: 3
 ---
 
-## 它解决什么问题
+## Scientific context
 
-新项目往往从一堆散文件开始。这个模板给出统一结构：数据、源码、测试、来源说明与可复现入口。
+Research projects often begin as an unstructured collection of files, and the cost is paid later, when an analysis must be reproduced or transferred to another person. The template establishes a directory structure, tests, source documentation and a reproducible entry point from the first commit.
 
-## 使用
+## Usage
 
-见仓库 README。
+See the repository README for the initialisation command and the directory layout.
 
-## 应用场景
+## Applications
 
-- 新论文 / 新数据项目的起点。
-- 组内协作时统一目录与命名。
-- 与 beici-core、assay 等工具组合。
+The template is intended for starting new data-analysis projects, for standardising collaboration within a small group, and for combining with shared components such as beici-core or an audit layer such as assay.
 
-## 边界
+## Limitations
 
-- 模板不替你做科学决策。
-- 3 个测试只覆盖模板自身的结构。
+The template does not make scientific decisions, and its three tests cover only the structure of the template itself.

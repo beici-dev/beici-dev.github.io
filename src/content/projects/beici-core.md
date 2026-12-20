@@ -1,6 +1,6 @@
 ---
 title: beici-core
-tagline: "共享的最小核心：数据模型、单位、溯源、导出与不确定度。"
+tagline: "A shared core for data models, units, provenance, export and uncertainty propagation across the beici tools."
 repo: https://github.com/beici-dev/beici-core
 status: toolkit
 language: Python
@@ -9,11 +9,15 @@ order: 5
 tests: 15
 ---
 
-## 它解决什么问题
+## Scientific context
 
-多个地学工具各自实现 I/O、单位、错误处理与导出，重复且容易不一致。beici-core 把这些共享层抽出来：`Sample → Measurement → Result` 数据模型、显式单位与量纲转换、溯源对象（仪器、标准物质、校准批次、代码提交哈希）、CSV/JSON/LaTeX 导出，以及不确定度传播。
+Independent geoscience tools tend to reimplement input and output, unit handling, error handling and export, which produces inconsistent behaviour across a project. beici-core extracts the shared layer: a `Sample → Measurement → Result` data model, explicit units and dimensional conversion, provenance objects (instrument, reference material, calibration batch, code commit), CSV/JSON/LaTeX export, and Monte Carlo uncertainty propagation.
 
-## 使用
+## Implementation
+
+A `Measurement` carries an analyte, a quantity with an explicit unit, a provenance record, an uncertainty and a limit of detection. Quantities convert between compatible units and raise on incompatible dimensions. `propagate` evaluates a derived quantity by Monte Carlo and returns the median, standard deviation and the number of dropped samples, so that a truncated distribution is visible in the result.
+
+## Usage
 
 ```python
 from beici_core import Measurement, Provenance, Sample, unit, to_csv
@@ -32,8 +36,6 @@ print(m.quantity.to("wt%").value)   # 0.0042
 to_csv([m], "out.csv")
 ```
 
-不确定度传播：
-
 ```python
 from beici_core import propagate
 
@@ -41,14 +43,10 @@ out = propagate(lambda li: li * 2, {"li": 42.0}, {"li": 1.2}, n=10000, seed=0)
 print(out.p50, out.sigma, out.n_dropped)
 ```
 
-## 应用场景
+## Applications
 
-- 仪器数据入库：单位、检出限、标准物质、校准批次一次记全。
-- 论文表格：从同一份 Measurement 导出 CSV / LaTeX，避免手抄。
-- Monte Carlo 不确定度：派生值的区间与丢弃样本数一起报告。
-- 其他仓库的共享底座。
+The library is intended for instrument data ingestion, in which units, detection limits, reference materials and calibration batches are recorded together; for manuscript tables exported from a single source rather than transcribed; for uncertainty intervals of derived geochemical quantities; and as a common substrate for the other beici projects.
 
-## 边界
+## Limitations
 
-- 它是共享核心，不是完整的实验室信息管理系统。
-- 溯源记录的是“谁产生了这个数”，不判断数据是否合理。
+It is a shared core rather than a complete laboratory information-management system. Provenance records who produced a value; it does not establish that the value is correct.

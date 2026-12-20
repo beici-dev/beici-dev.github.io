@@ -5,7 +5,7 @@ export async function GET(context) {
   const notes = (await getCollection("notes")).sort((a, b) => +b.data.date - +a.data.date);
   return rss({
     title: "beici-dev · notes",
-    description: "研究软件、地学数据与可验证计算的技术笔记。",
+    description: "Technical notes on research software, geochemical data and verifiable computation.",
     site: context.site,
     items: notes.map((note) => ({
       title: note.data.title,

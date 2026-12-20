@@ -10,19 +10,19 @@ for (const p of projects) for (const t of p.data.topics) counts.set(t, (counts.g
 const languages = [...new Set(projects.map((p) => p.data.language))];
 const topics = [...counts.entries()].filter(([, n]) => n >= 2).map(([t]) => t).sort();
 const filters = [
-  { value: "all", label: "全部" },
+  { value: "all", label: "All" },
   ...languages.map((l) => ({ value: l, label: l })),
   ...topics.map((t) => ({ value: t, label: t })),
 ];
 ---
-<Base title="Projects" description="beici-dev 的开源项目：地学数据、空间评估、同位素与可复现研究工具。">
+<Base title="Projects" description="Open-source projects by beici-dev: geoscience data, spatial evaluation, isotopes and reproducible research tooling.">
   <header class="page-head">
     <p class="eyebrow">index</p>
     <h1>Projects</h1>
-    <p class="lede">{projects.length} 个仓库，覆盖地学数据、空间评估、同位素约简与研究可复现性。</p>
+    <p class="lede">{projects.length} repositories covering geochemical data, spatial evaluation, isotope reduction and reproducible research.</p>
   </header>
   <section class="section">
-    <div class="filters" role="group" aria-label="按语言或主题筛选项目">
+    <div class="filters" role="group" aria-label="Filter projects by language or topic">
       {filters.map((f, i) => (
         <button type="button" class:list={["filter", { active: i === 0 }]} data-filter={f.value} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
       ))}

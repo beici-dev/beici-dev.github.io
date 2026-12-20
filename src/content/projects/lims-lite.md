@@ -1,6 +1,6 @@
 ---
 title: lims-lite
-tagline: "本地样品台账：编号、状态与记录的轻量方案。"
+tagline: "A local sample ledger for registration, chain of custody, batches, measurements and quality-control summaries."
 repo: https://github.com/beici-dev/lims-lite
 status: active
 language: Python
@@ -9,16 +9,20 @@ order: 9
 tests: 8
 ---
 
-## 它解决什么问题
+## Scientific context
 
-实验室样品台账常常散在 Excel 和聊天记录里。lims-lite 是一个本地、轻量的样品台账：编号、状态与记录。
+Sample registries in small laboratories are often maintained in spreadsheets and correspondence. lims-lite provides a local, single-file ledger for sample registration, chain of custody, instrument batches, measurements, quality-control summaries and export.
 
-## 命令
+## Implementation
+
+The ledger is a SQLite database with no runtime dependencies. Sample coordinates are stored in a separate table and excluded from export by default; they are included only with `--include-location`. Quality-control flags (`ok`, `duplicate`, `blank`, `crm`) are summarised per batch and analyte, and certified reference material results are reported with their mean and standard deviation.
+
+## Usage
 
 ```bash
 ./lims init lab.db
 
-./lims sample lab.db --id S-001 --kind clay --lat 0.0 --lon 0.0 --region EXAMPLE
+./lims sample lab.db --id S-001 --kind clay --lat 0.0 --lon 0.0 --region "EXAMPLE"
 ./lims batch lab.db --instrument ICP-MS --standard "NIST 610" --operator me
 ./lims measure lab.db --sample S-001 --batch 1 --analyte Li --value 42 --unit ppm
 ./lims measure lab.db --sample S-001 --batch 1 --analyte Li --value 42.3 --unit ppm --qc crm
@@ -29,15 +33,12 @@ tests: 8
 ./lims export lab.db --out measurements.csv
 ```
 
-坐标存在单独的 `sample_location` 表里，导出默认不含；只有显式 `--include-location` 才会带出。8 个测试（全部通过 CLI 子进程）覆盖登记、导出、QC、链式保管与一条端到端流程。
+Eight tests, all driven through the command-line interface, cover registration, export, quality control, chain of custody and a complete end-to-end workflow.
 
-## 应用场景
+## Applications
 
-- 个人或小组的样品编号与测试状态跟踪。
-- 离线环境（没有实验室服务器）时先记账。
-- 作为后续 LIMS 的数据源头。
+The tool is intended for individual researchers or small groups that need a traceable local registry, for offline environments where no laboratory server is available, and as a data source for a later LIMS.
 
-## 边界
+## Limitations
 
-- 本地工具，不是多用户实验室 LIMS。
-- 不含权限、审计日志或仪器接口。
+It is not a web LIMS: there is no user system, access control, audit log or backup service. It does not manage file attachments or raw instrument data, performs no statistical testing, and is a single file that the user must back up.
