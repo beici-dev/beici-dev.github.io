@@ -24,7 +24,7 @@ const filters = [
   <section class="section">
     <div class="filters" role="group" aria-label="按语言或主题筛选项目">
       {filters.map((f, i) => (
-        <button type="button" class="filter" data-filter={f.value} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
+        <button type="button" class:list={["filter", { active: i === 0 }]} data-filter={f.value} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
       ))}
     </div>
     <div class="grid">

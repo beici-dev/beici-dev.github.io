@@ -1,38 +1,121 @@
 ---
 import Base from "../layouts/Base.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
+import repoData from "../data/repos.json";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
+const principles = [
+  { n: "01", title: "每一行都有来源", body: "数据、代码与数字都能追到出处。" },
+  { n: "02", title: "分母诚实", body: "失败与丢弃的样本留在记录里。" },
+  { n: "03", title: "不猜", body: "缺什么就写缺什么，不用默认值补齐。" },
+];
+const repoCount = Object.keys(repoData.repos).length;
+const latest = Object.values(repoData.repos)
+  .map((r) => r.pushed_at)
+  .filter(Boolean)
+  .sort()
+  .at(-1)
+  ?.slice(0, 10);
 ---
 <Base>
   <section class="hero">
-    <p class="eyebrow">research software · geoscience · open data</p>
-    <h1>可验证的地学计算。</h1>
-    <p class="lede">
-      数字有出处，模型有边界，数据有来源。这里是 beici-dev 的项目索引：
-      从科研审计工具到锂黏土文献库，每一个仓库都带着自己的证据。
-    </p>
-    <p class="hero-links">
-      <a class="button" href="/projects/">浏览项目</a>
-      <a href="https://github.com/beici-dev">github.com/beici-dev ↗</a>
-    </p>
+    <div class="hero-copy">
+      <p class="eyebrow">research software · geoscience · open data</p>
+      <h1>可验证的<br />地学计算。</h1>
+      <p class="lede">
+        数字有出处，模型有边界，数据有来源。这里是 <span class="nowrap">beici-dev</span> 的项目索引：
+        从科研审计工具到锂黏土文献库，每一个仓库都带着自己的证据。
+      </p>
+      <p class="hero-links">
+        <a class="button" href="/projects/">浏览项目</a>
+        <a href="/research/">研究方向 →</a>
+      </p>
+      <p class="activity mono">{repoCount} public repositories · last push {latest}</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 240 430">
+        <g fill="none" stroke="currentColor">
+          <rect x="52" y="12" width="132" height="404" stroke-opacity=".35" />
+          <g stroke-opacity=".22">
+            <line x1="36" y1="12" x2="52" y2="12" />
+            <line x1="36" y1="113" x2="52" y2="113" />
+            <line x1="36" y1="214" x2="52" y2="214" />
+            <line x1="36" y1="315" x2="52" y2="315" />
+            <line x1="36" y1="415" x2="52" y2="415" />
+          </g>
+          <g font-family="var(--mono)" font-size="9" fill="currentColor" stroke="none" opacity=".5">
+            <text x="8" y="15">0</text>
+            <text x="8" y="116">10</text>
+            <text x="8" y="217">20</text>
+            <text x="8" y="318">30</text>
+            <text x="0" y="418">40 m</text>
+          </g>
+          <g stroke="var(--accent)">
+            <path d="M52 70 C 82 62, 106 78, 132 70 S 166 60, 184 68" stroke-opacity=".85" />
+            <path d="M52 118 C 80 112, 104 126, 132 118 S 168 108, 184 116" stroke-opacity=".35" />
+            <path d="M52 158 C 84 152, 108 166, 132 158 S 164 150, 184 156" stroke-opacity=".55" />
+            <path d="M52 210 C 78 202, 104 216, 132 210 S 170 200, 184 208" stroke-opacity=".8" />
+            <path d="M52 268 C 86 262, 110 274, 132 268 S 162 260, 184 266" stroke-opacity=".3" />
+            <path d="M52 322 C 80 314, 106 330, 132 322 S 168 312, 184 320" stroke-opacity=".6" />
+            <path d="M52 366 C 84 360, 108 372, 132 366 S 164 358, 184 364" stroke-opacity=".4" />
+          </g>
+          <g stroke="var(--accent)" stroke-opacity=".45">
+            <g stroke-dasharray="2 6">
+              <line x1="64" y1="132" x2="176" y2="132" />
+              <line x1="64" y1="142" x2="176" y2="142" />
+            </g>
+            <g stroke-dasharray="1 7">
+              <line x1="64" y1="282" x2="176" y2="282" />
+              <line x1="64" y1="292" x2="176" y2="292" />
+            </g>
+            <g stroke-dasharray="6 5">
+              <line x1="64" y1="336" x2="176" y2="336" />
+              <line x1="64" y1="346" x2="176" y2="346" />
+            </g>
+          </g>
+          <line x1="118" y1="12" x2="118" y2="416" stroke-dasharray="2 6" stroke-opacity=".35" />
+          <rect x="115" y="206" width="6" height="6" fill="var(--accent)" stroke="none" />
+        </g>
+      </svg>
+      <p class="hero-caption mono">schematic core log</p>
+    </div>
+  </section>
+
+  <section class="principles-section">
+    <ul class="principles">
+      {principles.map((p) => (
+        <li>
+          <span class="mono">{p.n}</span>
+          <strong>{p.title}</strong>
+          <span>{p.body}</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <h2>Selected work</h2>
-      <a href="/projects/">全部项目 →</a>
+      <h2>Selected</h2>
+      <a href="/projects/">全部 →</a>
     </div>
-    <div class="grid">
-      {featured.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
-    </div>
+    <ol class="selected">
+      {featured.map((p, i) => (
+        <li>
+          <a href={`/projects/${p.id}/`}>
+            <span class="sel-no mono">{String(i + 1).padStart(2, "0")}</span>
+            <span class="sel-title">{p.data.title}</span>
+            <span class="sel-desc">{p.data.tagline}</span>
+            <span class="sel-meta">{p.data.status} · {p.data.language}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <h2>All projects</h2>
+      <h2>Catalogue</h2>
       <span>{projects.length}</span>
     </div>
     <ul class="project-list">

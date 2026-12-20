@@ -5,7 +5,7 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
-const { title, tagline, topics = [] } = project.data;
+const { title, tagline, topics = [], status, version, tests } = project.data;
 ---
 <a class="card" href={`/projects/${project.id}/`} data-language={project.data.language} data-topics={topics.join(" ")}>
   <span class="idx">{String(index).padStart(2, "0")}</span>
@@ -14,4 +14,10 @@ const { title, tagline, topics = [] } = project.data;
   <div class="chips">
     {topics.slice(0, 4).map((topic: string) => <span class="chip">{topic}</span>)}
   </div>
+  <span class="card-foot mono">
+    <span class:list={["status-dot", status]}></span>{status}
+    <span>{project.data.language}</span>
+    {version && <span>{version}</span>}
+    {tests !== undefined && <span>{tests} tests</span>}
+  </span>
 </a>

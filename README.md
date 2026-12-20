@@ -13,9 +13,21 @@ npm run build    # 输出到 dist/
 ## 结构
 
 - `src/content/projects/*.md`：一个项目一个文件；frontmatter 控制卡片与排序。
-- `src/pages/`：首页、项目索引、项目详情、Notes、About。
-- `src/styles/global.css`：设计系统（浅色/深色自动切换）。
+- `src/content/notes/*.md`：技术笔记（中文与英文）。
+- `src/data/repos.json`：GitHub 公开元数据快照（star、fork、issue、最近推送、许可证）。
+- `src/pages/`：首页、项目索引、项目详情、Research、Notes、About。
+- `src/styles/global.css`：设计系统（纸面质感、衬线正文、深浅色自动切换）。
 - `.github/workflows/deploy.yml`：推送到 `main` 后自动部署 GitHub Pages。
+
+## GitHub 元数据
+
+构建前运行：
+
+```bash
+python3 scripts/sync-github.py   # 需要已登录的 gh
+```
+
+CI 里用 `GH_TOKEN` 自动执行，因此星数、issue 数与最近推送时间会随部署更新；本地离线时使用已提交的 `src/data/repos.json` 快照。
 
 ## 新增一个项目
 

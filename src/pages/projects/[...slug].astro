@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
+import repoData from "../../data/repos.json";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -11,25 +12,65 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 const d = project.data;
+const toc = headings.filter((h) => h.depth <= 3);
+const siblings = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const i = siblings.findIndex((p) => p.id === project.id);
+const prev = siblings[i - 1];
+const next = siblings[i + 1];
+const gh = repoData.repos[project.id];
+const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/content/projects/${project.id}.md`;
 ---
 <Base title={d.title} description={d.tagline}>
-  <article>
+  <article class="project">
     <header class="project-head">
       <p class="eyebrow"><a href="/projects/">projects</a> / {d.language}</p>
       <h1>{d.title}</h1>
       <p class="lede">{d.tagline}</p>
+      {d.topics.length > 0 && <p class="topics-line">{d.topics.map((t: string) => `[${t}]`).join(" ")}</p>}
       <dl class="meta">
         <div><dt>status</dt><dd><span class:list={["status-dot", d.status]}></span>{d.status}</dd></div>
         {d.version && <div><dt>version</dt><dd>{d.version}</dd></div>}
         {d.tests !== undefined && <div><dt>tests</dt><dd>{d.tests}</dd></div>}
         {d.doi && <div><dt>doi</dt><dd><a href={`https://doi.org/${d.doi}`}>{d.doi}</a></dd></div>}
+        {gh && <div><dt>github</dt><dd>★ {gh.stars} · forks {gh.forks} · issues {gh.open_issues}</dd></div>}
+        {gh?.pushed_at && <div><dt>pushed</dt><dd>{gh.pushed_at.slice(0, 10)}</dd></div>}
         <div><dt>repo</dt><dd><a href={d.repo}>github ↗</a></dd></div>
       </dl>
     </header>
-    <div class="prose">
-      <Content />
+    <div class="project-body">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="project-aside">
+        {toc.length > 1 && (
+          <nav class="toc" aria-label="本页目录">
+            <p class="mono">on this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div class="aside-block">
+          <p class="mono">repository</p>
+          <a href={d.repo}>{d.repo.replace("https://github.com/", "")} ↗</a>
+        </div>
+        <div class="aside-block">
+          <p class="mono">source</p>
+          <a href={source}>edit this page ↗</a>
+        </div>
+      </aside>
     </div>
+    <nav class="project-nav" aria-label="相邻项目">
+      {prev ? (
+        <a href={`/projects/${prev.id}/`}><span class="mono">← previous</span><strong>{prev.data.title}</strong></a>
+      ) : <span />}
+      {next ? (
+        <a class="next" href={`/projects/${next.id}/`}><span class="mono">next →</span><strong>{next.data.title}</strong></a>
+      ) : <span />}
+    </nav>
   </article>
 </Base>
