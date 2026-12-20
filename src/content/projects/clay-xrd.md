@@ -52,6 +52,10 @@ print(smectite_expansion([15.0, 10.0], [17.0, 10.0]))  # 2.0
 
 The package is used for phase identification on oriented, glycolated and heated mounts, for screening large sample sets before quantitative analysis such as Rietveld refinement, and in combination with coda-lite when mineral proportions are treated as compositional data.
 
+## Intended users
+
+The package is written for graduate students beginning work in clay mineralogy, for undergraduates entering a laboratory, and for non-specialists who need to review a clay XRD interpretation. It supports a defensible routine interpretation under the three standard treatments, makes the evidence and confidence of each conclusion explicit, and indicates when expert review is required. It does not replace training in sample preparation or instrument operation, quantitative phase analysis, or the judgement of an experienced mineralogist.
+
 ## Limitations
 
 The method is not quantitative: it performs no Rietveld refinement, full-pattern fitting or relative abundance estimation. Reference d-spacings are common indicative values rather than an exhaustive IMA list, and the 7 Å ambiguity between kaolinite and chlorite requires heated treatment. Instrument zero offset, sample displacement and preferred orientation are not corrected, and prominence is an approximation.
