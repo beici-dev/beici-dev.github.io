@@ -219,27 +219,79 @@ h1 {
 }
 .button:hover { background: var(--ink); color: var(--paper); }
 
-.hero-mark {
+.hero-margin {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 10px;
-  max-width: 260px;
+  gap: 26px;
   justify-self: end;
   width: 100%;
+  max-width: 280px;
 }
-.hero-mark svg { width: 100%; height: auto; display: block; }
-.hero-caption {
+
+.specimen {
+  border: 1px solid var(--rule);
+  border-top: 3px double var(--rule);
+  padding: 12px 14px 10px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  transform: rotate(-1.1deg);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.specimen-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.specimen dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
   margin: 0;
+  font-family: var(--mono);
   font-size: 0.62rem;
+  line-height: 1.5;
+}
+.specimen dl div { display: contents; }
+.specimen dt { color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.03em; }
+.specimen dd { margin: 0; text-align: right; }
+.specimen-foot {
+  margin: 9px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.54rem;
   color: var(--ink-2);
-  text-align: right;
-  letter-spacing: 0.08em;
+}
+
+.creed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.creed li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.92rem;
+}
+.creed .n {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--accent-2);
+  min-width: 1.4rem;
 }
 
 .activity {
-  margin: 26px 0 0;
-  font-size: 0.64rem;
+  margin: 0;
+  font-size: 0.62rem;
   color: var(--ink-2);
   letter-spacing: 0.04em;
 }
@@ -697,7 +749,7 @@ a.chip:hover { color: var(--accent); }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-mark { justify-self: start; max-width: 200px; }
+  .hero-margin { justify-self: start; max-width: 300px; }
   .project-body { grid-template-columns: 1fr; gap: 0; }
   .project-aside { position: static; padding-top: 28px; }
   .research-item { grid-template-columns: 2.4rem 1fr; }
