@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="beici-dev 的开源项目：地学数据、空间评估、同位素与可复现研究工具。">
+  <header class="page-head">
+    <p class="eyebrow">index</p>
+    <h1>Projects</h1>
+    <p class="lede">{projects.length} 个仓库，覆盖地学数据、空间评估、同位素约简与研究可复现性。</p>
+  </header>
+  <section class="section">
+    <div class="grid">
+      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+    </div>
+  </section>
+</Base>

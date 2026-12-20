@@ -1,0 +1,17 @@
+---
+interface Props {
+  project: any;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const { title, tagline, topics = [] } = project.data;
+---
+<a class="card" href={`/projects/${project.id}/`}>
+  <span class="idx">{String(index).padStart(2, "0")}</span>
+  <h3>{title}</h3>
+  <p>{tagline}</p>
+  <div class="chips">
+    {topics.slice(0, 4).map((topic: string) => <span class="chip">{topic}</span>)}
+  </div>
+</a>

@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+---
+<Base>
+  <section class="hero">
+    <p class="eyebrow">research software · geoscience · open data</p>
+    <h1>可验证的地学计算。</h1>
+    <p class="lede">
+      数字有出处，模型有边界，数据有来源。这里是 beici-dev 的项目索引：
+      从科研审计工具到锂黏土文献库，每一个仓库都带着自己的证据。
+    </p>
+    <p class="hero-links">
+      <a class="button" href="/projects/">浏览项目</a>
+      <a href="https://github.com/beici-dev">github.com/beici-dev ↗</a>
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a href="/projects/">全部项目 →</a>
+    </div>
+    <div class="grid">
+      {featured.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>All projects</h2>
+      <span>{projects.length}</span>
+    </div>
+    <ul class="project-list">
+      {projects.map((project, i) => (
+        <li>
+          <a href={`/projects/${project.id}/`}>
+            <span class="idx">{String(i + 1).padStart(2, "0")}</span>
+            <span class="name">{project.data.title}</span>
+            <span class="desc">{project.data.tagline}</span>
+            <span class="lang">{project.data.language}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

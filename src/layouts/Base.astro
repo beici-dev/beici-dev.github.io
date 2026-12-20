@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "beici-dev",
+  description = "可验证的地学计算：研究软件、数据与审计。",
+} = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === "beici-dev" ? title : `${title} · beici-dev`}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/">beici<span>·</span>dev</a>
+      <nav>
+        <a href="/projects/" class:list={[{ active: path.startsWith("/projects") }]}>projects</a>
+        <a href="/notes/" class:list={[{ active: path.startsWith("/notes") }]}>notes</a>
+        <a href="/about/" class:list={[{ active: path.startsWith("/about") }]}>about</a>
+        <a href="https://github.com/beici-dev" rel="me">github ↗</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>beici-dev · 2026</span>
+      <span class="mono">astro · github pages</span>
+    </footer>
+  </body>
+</html>
