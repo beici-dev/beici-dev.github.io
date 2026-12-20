@@ -6,6 +6,10 @@ import repoData from "../data/repos.json";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
 const repoCount = Object.keys(repoData.repos).length;
+const recent = Object.entries(repoData.repos)
+  .filter(([, r]) => r.pushed_at)
+  .sort((a, b) => b[1].pushed_at.localeCompare(a[1].pushed_at))
+  .slice(0, 5);
 const latest = Object.values(repoData.repos)
   .map((r) => r.pushed_at)
   .filter(Boolean)
@@ -17,7 +21,7 @@ const latest = Object.values(repoData.repos)
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">research software · geoscience · open data</p>
-      <h1>可验证的<br />地学计算。</h1>
+      <h1>可验证的<br /><span class="h1-indent">地学计算。</span></h1>
       <p class="lede">
         数字有出处，模型有边界，数据有来源。这里是 <span class="nowrap">beici-dev</span> 的项目索引：
         从科研审计工具到锂黏土文献库，每一个仓库都带着自己的证据。
@@ -66,6 +70,22 @@ const latest = Object.values(repoData.repos)
         </li>
       ))}
     </ol>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Recent pushes</h2>
+      <span>github</span>
+    </div>
+    <ul class="ledger">
+      {recent.map(([name, r]) => (
+        <li>
+          <span class="date">{r.pushed_at.slice(0, 10)}</span>
+          <a href={r.html_url}>{name}</a>
+          <span class="lang">{r.language ?? "—"}</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="section">
