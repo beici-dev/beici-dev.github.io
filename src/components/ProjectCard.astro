@@ -7,7 +7,7 @@ interface Props {
 const { project, index } = Astro.props;
 const { title, tagline, topics = [] } = project.data;
 ---
-<a class="card" href={`/projects/${project.id}/`}>
+<a class="card" href={`/projects/${project.id}/`} data-language={project.data.language} data-topics={topics.join(" ")}>
   <span class="idx">{String(index).padStart(2, "0")}</span>
   <h3>{title}</h3>
   <p>{tagline}</p>

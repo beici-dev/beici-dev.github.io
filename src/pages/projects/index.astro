@@ -4,6 +4,16 @@ import ProjectCard from "../../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+const counts = new Map();
+for (const p of projects) for (const t of p.data.topics) counts.set(t, (counts.get(t) || 0) + 1);
+const languages = [...new Set(projects.map((p) => p.data.language))];
+const topics = [...counts.entries()].filter(([, n]) => n >= 2).map(([t]) => t).sort();
+const filters = [
+  { value: "all", label: "全部" },
+  ...languages.map((l) => ({ value: l, label: l })),
+  ...topics.map((t) => ({ value: t, label: t })),
+];
 ---
 <Base title="Projects" description="beici-dev 的开源项目：地学数据、空间评估、同位素与可复现研究工具。">
   <header class="page-head">
@@ -12,8 +22,30 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
     <p class="lede">{projects.length} 个仓库，覆盖地学数据、空间评估、同位素约简与研究可复现性。</p>
   </header>
   <section class="section">
+    <div class="filters" role="group" aria-label="按语言或主题筛选项目">
+      {filters.map((f, i) => (
+        <button type="button" class="filter" data-filter={f.value} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
+      ))}
+    </div>
     <div class="grid">
       {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
     </div>
   </section>
+  <script is:inline>
+    const buttons = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".grid .card");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        const f = btn.dataset.filter;
+        cards.forEach((card) => {
+          const topics = (card.dataset.topics || "").split(" ");
+          card.hidden = !(f === "all" || card.dataset.language === f || topics.includes(f));
+        });
+      });
+    });
+  </script>
 </Base>

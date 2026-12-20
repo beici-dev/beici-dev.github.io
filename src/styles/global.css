@@ -210,6 +210,20 @@ h1 {
   white-space: nowrap;
 }
 
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+
+.filter {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.filter:hover { color: var(--ink); border-color: var(--muted); }
+.filter.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
 .project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .project-list li { border-bottom: 1px solid var(--line); }
 .project-list a {
