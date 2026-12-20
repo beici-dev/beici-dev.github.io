@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "beici-dev.github.io: a project site for research software",
+  "creators": [
+    { "name": "beici-dev" }
+  ],
+  "description": "Static project site for beici-dev research software (Astro), published at https://beici-dev.github.io. Bilingual English/Chinese pages, project and note collections, and GitHub metadata refreshed at build time.",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "research software",
+    "static site",
+    "astro",
+    "documentation",
+    "geoscience"
+  ],
+  "related_identifiers": [
+    { "identifier": "https://beici-dev.github.io", "relation": "isIdenticalTo", "scheme": "url" },
+    { "identifier": "https://github.com/beici-dev/beici-dev.github.io", "relation": "isSupplementTo", "scheme": "url" }
+  ]
+}
