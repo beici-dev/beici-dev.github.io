@@ -3,37 +3,68 @@ import Base from "../layouts/Base.astro";
 ---
 <Base title="About" description="beici-dev: research software and open data in geochemistry and sedimentology.">
   <header class="page-head">
-    <p class="eyebrow">about</p>
+    <p class="eyebrow"><span class="lang-en">about</span><span class="lang-zh">关于</span></p>
     <h1>beici-dev</h1>
   </header>
   <div class="prose">
     <p>
-      beici-dev is a collection of research software and open-data projects concerned with isotope
-      geochemistry, sedimentology and verifiable computation. The work focuses on representing
-      provenance, units, uncertainty and evaluation design explicitly in code rather than in footnotes.
+      <span class="lang-en">
+        beici-dev is a collection of research software and open-data projects concerned with isotope
+        geochemistry, sedimentology and verifiable computation. The work focuses on representing
+        provenance, units, uncertainty and evaluation design explicitly in code rather than in footnotes.
+      </span>
+      <span class="lang-zh">
+        beici-dev 是一组研究软件与开放数据项目，关注同位素地球化学、沉积学与可验证计算。
+        工作重心是把来源、单位、不确定度与评估设计写进代码，而不是留在脚注里。
+      </span>
     </p>
     <p>
-      The projects cover the compilation of lithium grades from carbonate-hosted clay deposits and
-      salt-lake settings, reduction skeletons for cadmium isotopes, evaluation utilities for spatial
-      prediction, compositional data analysis, clay X-ray diffraction, and an audit layer for
-      numerical claims in manuscripts.
+      <span class="lang-en">
+        The projects cover the compilation of lithium grades from carbonate-hosted clay deposits and
+        salt-lake settings, reduction skeletons for cadmium isotopes, evaluation utilities for spatial
+        prediction, compositional data analysis, clay X-ray diffraction, and an audit layer for
+        numerical claims in manuscripts.
+      </span>
+      <span class="lang-zh">
+        项目涵盖碳酸盐黏土型锂矿与盐湖锂的品位汇编、Cd 同位素约简骨架、空间预测评估、
+        成分数据分析、黏土 XRD 峰识别，以及手稿数字 claim 的审计层。
+      </span>
     </p>
     <p>
-      All source code is available on <a href="https://github.com/beici-dev">GitHub</a>. Questions,
-      suggestions and data corrections should be filed in the issue tracker of the relevant
-      repository. The site does not collect analytics and does not set cookies.
+      <span class="lang-en">
+        All source code is available on <a href="https://github.com/beici-dev">GitHub</a>. Questions,
+        suggestions and data corrections should be filed in the issue tracker of the relevant
+        repository. The site does not collect analytics and does not set cookies.
+      </span>
+      <span class="lang-zh">
+        所有代码公开在 <a href="https://github.com/beici-dev">GitHub</a>。问题、建议与数据勘误请走对应仓库的
+        issue tracker。本站不收集分析数据，也不设置 cookie。
+      </span>
     </p>
     <h2>Colophon</h2>
     <p>
-      The site is built with Astro and deployed on GitHub Pages. Repository metadata (stars, forks,
-      issues and the most recent push) are retrieved from the public GitHub API by
-      <code>scripts/sync-github.py</code> before each build. Body text is set in a system serif and
-      data labels in a system monospace; no external fonts, tracking scripts or cookies are used.
+      <span class="lang-en">
+        The site is built with Astro and deployed on GitHub Pages. Repository metadata (stars, forks,
+        issues and the most recent push) are retrieved from the public GitHub API by
+        <code>scripts/sync-github.py</code> before each build. Body text is set in a system serif and
+        data labels in a system monospace; no external fonts, tracking scripts or cookies are used.
+      </span>
+      <span class="lang-zh">
+        站点用 Astro 构建，部署在 GitHub Pages。项目页上的 star、fork、issue 数与最近推送时间来自
+        GitHub API 的公开元数据（构建前由 <code>scripts/sync-github.py</code> 同步）。
+        正文用系统衬线字体，数据与标签用等宽字体；没有外部字体、跟踪脚本或 cookie。
+      </span>
     </p>
     <p>
-      The accent colour is taken from the crimson flame test of lithium rather than from a brand
-      palette. Stratigraphic rules, specimen labels and catalogue numbering follow conventions of
-      geological publication rather than those of a product landing page.
+      <span class="lang-en">
+        The accent colour is taken from the crimson flame test of lithium rather than from a brand
+        palette. Stratigraphic rules, specimen labels and catalogue numbering follow conventions of
+        geological publication rather than those of a product landing page.
+      </span>
+      <span class="lang-zh">
+        强调色取自锂的焰色反应（深红），不是品牌色。层理分隔线、标本标签与目录编号来自地学出版物的
+        排版习惯，而不是通用的产品落地页。
+      </span>
     </p>
   </div>
 </Base>

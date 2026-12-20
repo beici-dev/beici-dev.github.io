@@ -4,6 +4,7 @@ import ProjectCard from "../../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projectZh = new Map((await getCollection("projectsZh")).map((p) => [p.id, p]));
 
 const counts = new Map();
 for (const p of projects) for (const t of p.data.topics) counts.set(t, (counts.get(t) || 0) + 1);
@@ -17,35 +18,44 @@ const filters = [
 ---
 <Base title="Projects" description="Open-source projects by beici-dev: geoscience data, spatial evaluation, isotopes and reproducible research tooling.">
   <header class="page-head">
-    <p class="eyebrow">index</p>
-    <h1>Projects</h1>
-    <p class="lede">{projects.length} repositories covering geochemical data, spatial evaluation, isotope reduction and reproducible research.</p>
+    <p class="eyebrow"><span class="lang-en">index</span><span class="lang-zh">索引</span></p>
+    <h1><span class="lang-en">Projects</span><span class="lang-zh">项目</span></h1>
+    <p class="lede">
+      <span class="lang-en">{projects.length} repositories covering geochemical data, spatial evaluation, isotope reduction and reproducible research.</span>
+      <span class="lang-zh">{projects.length} 个仓库，涵盖地球化学数据、空间评估、同位素约简与可复现研究。</span>
+    </p>
   </header>
   <section class="section">
-    <div class="filters" role="group" aria-label="Filter projects by language or topic">
+    <div class="filters" role="group" aria-label="Filter projects by language or topic" hidden>
       {filters.map((f, i) => (
-        <button type="button" class:list={["filter", { active: i === 0 }]} data-filter={f.value} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
+        <button type="button" class:list={["filter", { active: i === 0 }]} data-filter={f.value} aria-pressed={i === 0 ? "true" : "false"}>
+          {f.value === "all" ? (<><span class="lang-en">All</span><span class="lang-zh">全部</span></>) : f.label}
+        </button>
       ))}
     </div>
     <div class="grid">
-      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} zh={projectZh.get(project.id)} />)}
     </div>
   </section>
   <script is:inline>
-    const buttons = document.querySelectorAll(".filter");
-    const cards = document.querySelectorAll(".grid .card");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => {
-          b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-pressed", String(b === btn));
-        });
-        const f = btn.dataset.filter;
-        cards.forEach((card) => {
-          const topics = (card.dataset.topics || "").split(" ");
-          card.hidden = !(f === "all" || card.dataset.language === f || topics.includes(f));
+    const filterBar = document.querySelector(".filters");
+    if (filterBar) {
+      filterBar.hidden = false;
+      const buttons = filterBar.querySelectorAll(".filter");
+      const cards = document.querySelectorAll(".grid .card");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          const f = btn.dataset.filter;
+          cards.forEach((card) => {
+            const topics = (card.dataset.topics || "").split(" ");
+            card.hidden = !(f === "all" || card.dataset.language === f || topics.includes(f));
+          });
         });
       });
-    });
+    }
   </script>
 </Base>

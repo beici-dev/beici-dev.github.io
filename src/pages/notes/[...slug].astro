@@ -3,8 +3,9 @@ import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const notes = await getCollection("notes");
-  return notes.map((note) => ({
+  const en = await getCollection("notes");
+  const zh = await getCollection("notesZh");
+  return [...en, ...zh].map((note) => ({
     params: { slug: note.id },
     props: { note },
   }));
@@ -13,11 +14,12 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 const date = note.data.date.toISOString().slice(0, 10);
+const isZh = note.data.lang.startsWith("zh");
 ---
 <Base title={note.data.title} description={note.data.summary}>
   <article>
     <header class="project-head">
-      <p class="eyebrow"><a href="/notes/">notes</a> / {date}</p>
+      <p class="eyebrow"><a href="/notes/">notes</a> / {date} / {isZh ? "中文" : "EN"}</p>
       <h1>{note.data.title}</h1>
       <p class="lede">{note.data.summary}</p>
     </header>

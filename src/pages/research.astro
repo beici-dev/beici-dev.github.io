@@ -5,34 +5,45 @@ const areas = [
   {
     n: "01",
     title: "Isotope geochemistry",
+    titleZh: "同位素地球化学",
     body: "Reduction of cadmium double-spike data, lithium isotope systematics, mass bias and uncertainty propagation. The recurring question is whether each step from instrument signal to a published ratio is traceable and reproducible.",
+    bodyZh: "Cd 双稀释剂约简、Li 同位素体系、质量偏倚与不确定度传播。反复出现的问题是：从仪器信号到发表比值，每一步是否可追溯、可复现。",
     links: [["cd-isotope", "cd-isotope"], ["beici-core", "beici-core"], ["assay", "assay"]],
   },
   {
     n: "02",
     title: "Sedimentology and compositional data",
+    titleZh: "沉积学与成分数据",
     body: "Sediment provenance, clay mineral assemblages and grain-size statistics. Compositional observations are analysed on log-ratio scales rather than as raw proportions, because the latter induce spurious correlation through closure.",
+    bodyZh: "物源、黏土矿物组合与粒度统计。成分观测在对数比尺度上分析，而不是把原始比例直接做统计，因为闭合效应会引入虚假相关。",
     links: [["sedmix", "sedmix"], ["coda-lite", "coda-lite"], ["clay-xrd", "clay-xrd"]],
   },
   {
     n: "03",
     title: "Lithium and critical minerals",
+    titleZh: "锂矿与关键矿产",
     body: "Compilation of lithium grades from carbonate-hosted clay deposits and salt-lake settings, comparison across deposits, and spatial prediction. Every record retains its source and an explicit evidence level.",
+    bodyZh: "碳酸盐黏土型锂矿与盐湖锂的品位汇编、跨矿床比较和空间预测。每条记录保留来源与明确的证据等级。",
     links: [["li-clay-db", "li-clay-db"], ["mapcheck", "mapcheck"]],
   },
   {
     n: "04",
     title: "Verifiable computation",
+    titleZh: "可验证计算",
     body: "Number gates, claim audits, deterministic benchmarks and pipeline state. The objective is not faster production of results but refusal to produce them when a number has no provenance.",
+    bodyZh: "数字闸门、claim 审计、确定性基准与流水线状态。目标不是更快地产出结果，而是在数字没有出处时拒绝产出。",
     links: [["assay", "assay"], ["mapcheck", "mapcheck"], ["beici-core", "beici-core"]],
   },
 ];
 ---
 <Base title="Research" description="Research directions: isotope geochemistry, sedimentology, lithium resources and verifiable computation.">
   <header class="page-head">
-    <p class="eyebrow">direction</p>
-    <h1>Research</h1>
-    <p class="lede">Four interlocking directions, each supported by public repositories.</p>
+    <p class="eyebrow"><span class="lang-en">direction</span><span class="lang-zh">方向</span></p>
+    <h1><span class="lang-en">Research</span><span class="lang-zh">研究</span></h1>
+    <p class="lede">
+      <span class="lang-en">Four interlocking directions, each supported by public repositories.</span>
+      <span class="lang-zh">四个相互咬合的方向，每个方向都由公开仓库支撑。</span>
+    </p>
   </header>
   <section class="section">
     <div class="research-list">
@@ -40,8 +51,8 @@ const areas = [
         <article class="research-item">
           <span class="mono">{a.n}</span>
           <div>
-            <h2>{a.title}</h2>
-            <p>{a.body}</p>
+            <h2><span class="lang-en">{a.title}</span><span class="lang-zh">{a.titleZh}</span></h2>
+            <p><span class="lang-en">{a.body}</span><span class="lang-zh">{a.bodyZh}</span></p>
           </div>
           <div class="chips">
             {a.links.map(([id, label]) => <a class="chip" href={`/projects/${id}/`}>{label}</a>)}

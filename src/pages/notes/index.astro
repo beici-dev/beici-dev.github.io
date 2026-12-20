@@ -3,24 +3,32 @@ import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
 const notes = (await getCollection("notes")).sort((a, b) => +b.data.date - +a.data.date);
+const notesZh = (await getCollection("notesZh")).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <Base title="Notes" description="Technical notes and release records from beici-dev.">
   <header class="page-head">
-    <p class="eyebrow">writing</p>
-    <h1>Notes</h1>
+    <p class="eyebrow"><span class="lang-en">writing</span><span class="lang-zh">写作</span></p>
+    <h1><span class="lang-en">Notes</span><span class="lang-zh">笔记</span></h1>
   </header>
   <ul class="notes">
     {notes.map((note) => (
-      <li>
+      <li class="lang-en">
         <span class="date">{fmt(note.data.date)}</span>
         <span><a href={`/notes/${note.id}/`}>{note.data.title}</a></span>
-        <span class="mono">{note.data.lang}</span>
+        <span class="mono">EN</span>
       </li>
     ))}
-    <li>
+    {notesZh.map((note) => (
+      <li class="lang-zh">
+        <span class="date">{fmt(note.data.date)}</span>
+        <span><a href={`/notes/${note.id}/`}>{note.data.title}</a></span>
+        <span class="mono">中文</span>
+      </li>
+    ))}
+    <li class="lang-en">
       <span class="date">2026-12-19</span>
-      <span><a href="https://dev.to/beicidev/assay-treating-refusal-as-the-deliverable-of-a-research-workflow-3oca">Read the Assay launch post on dev.to ↗</a></span>
+      <span><a href="https://dev.to/beicidev/assay-treating-refusal-as-the-deliverable-of-a-research-workflow-3oca">Assay: treating refusal as the deliverable of a research workflow</a></span>
       <span class="mono">dev.to · EN</span>
     </li>
   </ul>

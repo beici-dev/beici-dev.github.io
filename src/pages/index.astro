@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import repoData from "../data/repos.json";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projectZh = new Map((await getCollection("projectsZh")).map((p) => [p.id, p]));
 const featured = projects.filter((p) => p.data.featured);
 const repoCount = Object.keys(repoData.repos).length;
 const recent = Object.entries(repoData.repos)
@@ -15,45 +16,70 @@ const latest = recent[0]?.[1].pushed_at?.slice(0, 10);
 <Base>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Open-source research software for geochemistry and sedimentology</p>
-      <h1>Verifiable computation<br /><span class="h1-indent">for geochemical data.</span></h1>
+      <p class="eyebrow">
+        <span class="lang-en">Open-source research software for geochemistry and sedimentology</span>
+        <span class="lang-zh">面向地球化学与沉积学的开源研究软件</span>
+      </p>
+      <h1>
+        <span class="lang-en">Verifiable computation<br /><span class="h1-indent">for geochemical data.</span></span>
+        <span class="lang-zh">可验证的<br /><span class="h1-indent">地学计算。</span></span>
+      </h1>
       <p class="lede">
-        This site documents research software developed by <span class="nowrap">beici-dev</span>{" "}
-        for the analysis of geochemical and sedimentological data. The projects cover literature
-        compilation, compositional statistics, spatial evaluation, isotope reduction and manuscript
-        auditing; each project page states its intended use, its applications and the conditions
-        under which it should not be used.
+        <span class="lang-en">
+          This site documents research software developed by <span class="nowrap">beici-dev</span>{" "}
+          for the analysis of geochemical and sedimentological data. The projects cover literature
+          compilation, compositional statistics, spatial evaluation, isotope reduction and manuscript
+          auditing; each project page states its intended use, its applications and the conditions
+          under which it should not be used.
+        </span>
+        <span class="lang-zh">
+          这里记录 <span class="nowrap">beici-dev</span> 开发的研究软件，用于地球化学与沉积学数据分析。
+          项目涵盖文献汇编、成分统计、空间评估、同位素约简与手稿审计；每个项目页都写明用途、应用场景
+          以及不适用的情况。
+        </span>
       </p>
       <p class="hero-links">
-        <a class="button" href="/projects/">Browse the projects</a>
-        <a href="/research/">Research direction →</a>
+        <a class="button" href="/projects/">
+          <span class="lang-en">Browse the projects</span><span class="lang-zh">浏览项目</span>
+        </a>
+        <a href="/research/">
+          <span class="lang-en">Research direction →</span><span class="lang-zh">研究方向 →</span>
+        </a>
       </p>
-      <p class="activity mono">{repoCount} public repositories · last push {latest}</p>
+      <p class="activity mono">
+        <span class="lang-en">{repoCount} public repositories · last push {latest}</span>
+        <span class="lang-zh">{repoCount} 个公开仓库 · 最近推送 {latest}</span>
+      </p>
     </div>
     <aside class="hero-margin">
       <div class="specimen">
         <p class="specimen-head mono"><span>specimen</span><span>No. 01</span></p>
         <dl>
-          <div><dt>project</dt><dd>assay</dd></div>
-          <div><dt>material</dt><dd>audit layer</dd></div>
-          <div><dt>determination</dt><dd>active</dd></div>
-          <div><dt>tests</dt><dd>15</dd></div>
-          <div><dt>audit bench</dt><dd>14 cases</dd></div>
-          <div><dt>rejects caught</dt><dd>5 / 5</dd></div>
+          <div><dt><span class="lang-en">project</span><span class="lang-zh">项目</span></dt><dd>assay</dd></div>
+          <div><dt><span class="lang-en">material</span><span class="lang-zh">材料</span></dt><dd><span class="lang-en">audit layer</span><span class="lang-zh">审计层</span></dd></div>
+          <div><dt><span class="lang-en">determination</span><span class="lang-zh">判定</span></dt><dd><span class="lang-en">active</span><span class="lang-zh">活跃</span></dd></div>
+          <div><dt><span class="lang-en">tests</span><span class="lang-zh">测试</span></dt><dd>15</dd></div>
+          <div><dt><span class="lang-en">audit bench</span><span class="lang-zh">审计基准</span></dt><dd><span class="lang-en">14 cases</span><span class="lang-zh">14 例</span></dd></div>
+          <div><dt><span class="lang-en">rejects caught</span><span class="lang-zh">捕获拒绝</span></dt><dd>5 / 5</dd></div>
         </dl>
         <p class="specimen-foot mono">github.com/beici-dev/assay</p>
       </div>
       <p class="creed">
-        Reported values are traceable to their sources, evaluation denominators are reported in
-        full, and quantities that cannot be determined are left missing rather than imputed.
+        <span class="lang-en">
+          Reported values are traceable to their sources, evaluation denominators are reported in
+          full, and quantities that cannot be determined are left missing rather than imputed.
+        </span>
+        <span class="lang-zh">
+          报告值可追溯到来源，评估分母完整报告，无法确定的量宁可缺失也不填补。
+        </span>
       </p>
     </aside>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <h2>Selected</h2>
-      <a href="/projects/">All projects →</a>
+      <h2><span class="lang-en">Selected</span><span class="lang-zh">精选</span></h2>
+      <a href="/projects/"><span class="lang-en">All projects →</span><span class="lang-zh">全部项目 →</span></a>
     </div>
     <ol class="selected">
       {featured.map((p, i) => (
@@ -61,7 +87,10 @@ const latest = recent[0]?.[1].pushed_at?.slice(0, 10);
           <a href={`/projects/${p.id}/`}>
             <span class="sel-no mono">{String(i + 1).padStart(2, "0")}</span>
             <span class="sel-title">{p.data.title}</span>
-            <span class="sel-desc">{p.data.tagline}</span>
+            <span class="sel-desc">
+              <span class="lang-en">{p.data.tagline}</span>
+              <span class="lang-zh">{projectZh.get(p.id)?.data.tagline ?? p.data.tagline}</span>
+            </span>
             <span class="sel-meta">{p.data.status} · {p.data.language}</span>
           </a>
         </li>
@@ -71,7 +100,7 @@ const latest = recent[0]?.[1].pushed_at?.slice(0, 10);
 
   <section class="section">
     <div class="section-head">
-      <h2>Recent activity</h2>
+      <h2><span class="lang-en">Recent activity</span><span class="lang-zh">最近活动</span></h2>
       <span>github</span>
     </div>
     <ul class="ledger">
@@ -87,7 +116,7 @@ const latest = recent[0]?.[1].pushed_at?.slice(0, 10);
 
   <section class="section">
     <div class="section-head">
-      <h2>Catalogue</h2>
+      <h2><span class="lang-en">Catalogue</span><span class="lang-zh">目录</span></h2>
       <span>{projects.length}</span>
     </div>
     <ul class="project-list">
@@ -96,7 +125,10 @@ const latest = recent[0]?.[1].pushed_at?.slice(0, 10);
           <a href={`/projects/${project.id}/`}>
             <span class="idx">{String(i + 1).padStart(2, "0")}</span>
             <span class="name">{project.data.title}</span>
-            <span class="desc">{project.data.tagline}</span>
+            <span class="desc">
+              <span class="lang-en">{project.data.tagline}</span>
+              <span class="lang-zh">{projectZh.get(project.id)?.data.tagline ?? project.data.tagline}</span>
+            </span>
             <span class="lang">{project.data.language}</span>
           </a>
         </li>

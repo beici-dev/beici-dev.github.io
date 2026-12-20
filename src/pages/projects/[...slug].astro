@@ -12,9 +12,13 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const zhProject = (await getCollection("projectsZh")).find((p) => p.id === project.id);
 const { Content, headings } = await render(project);
+const zhRendered = zhProject ? await render(zhProject) : null;
+const ZhContent = zhRendered?.Content ?? null;
 const d = project.data;
 const toc = headings.filter((h) => h.depth <= 3);
+const zhToc = zhRendered ? zhRendered.headings.filter((h) => h.depth <= 3) : [];
 const siblings = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const i = siblings.findIndex((p) => p.id === project.id);
 const prev = siblings[i - 1];
@@ -27,8 +31,11 @@ const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/c
     <header class="project-head">
       <p class="eyebrow"><a href="/projects/">projects</a> / {d.language}</p>
       <h1>{d.title}</h1>
-      <p class="lede">{d.tagline}</p>
-      {d.topics.length > 0 && <p class="topics-line">{d.topics.map((t: string) => `[${t}]`).join(" ")}</p>}
+      <p class="lede">
+        <span class="lang-en">{d.tagline}</span>
+        <span class="lang-zh">{zhProject?.data.tagline ?? d.tagline}</span>
+      </p>
+      {d.topics.length > 0 && <p class="topics-line">Topics: {d.topics.join(", ")}</p>}
       <dl class="meta">
         <div><dt>status</dt><dd><span class:list={["status-dot", d.status]}></span>{d.status}</dd></div>
         {d.version && <div><dt>version</dt><dd>{d.version}</dd></div>}
@@ -40,15 +47,30 @@ const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/c
       </dl>
     </header>
     <div class="project-body">
-      <div class="prose">
+      <div class="prose lang-en">
         <Content />
       </div>
+      {ZhContent && (
+        <div class="prose lang-zh">
+          <ZhContent />
+        </div>
+      )}
       <aside class="project-aside">
         {toc.length > 1 && (
-          <nav class="toc" aria-label="On this page">
+          <nav class="toc lang-en" aria-label="On this page">
             <p class="mono">on this page</p>
             <ol>
               {toc.map((h) => (
+                <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {zhToc.length > 1 && (
+          <nav class="toc lang-zh" aria-label="本页目录">
+            <p class="mono">本页目录</p>
+            <ol>
+              {zhToc.map((h) => (
                 <li class={`depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
               ))}
             </ol>
@@ -59,17 +81,23 @@ const source = `https://github.com/beici-dev/beici-dev.github.io/blob/main/src/c
           <a href={d.repo}>{d.repo.replace("https://github.com/", "")} ↗</a>
         </div>
         <div class="aside-block">
-          <p class="mono">source</p>
-          <a href={source}>edit this page ↗</a>
+          <p class="mono"><span class="lang-en">source</span><span class="lang-zh">来源</span></p>
+          <a href={source}><span class="lang-en">edit this page ↗</span><span class="lang-zh">编辑本页 ↗</span></a>
         </div>
       </aside>
     </div>
     <nav class="project-nav" aria-label="Adjacent projects">
       {prev ? (
-        <a href={`/projects/${prev.id}/`}><span class="mono">← previous</span><strong>{prev.data.title}</strong></a>
+        <a href={`/projects/${prev.id}/`}>
+          <span class="mono"><span class="lang-en">← previous</span><span class="lang-zh">← 上一个</span></span>
+          <strong>{prev.data.title}</strong>
+        </a>
       ) : <span />}
       {next ? (
-        <a class="next" href={`/projects/${next.id}/`}><span class="mono">next →</span><strong>{next.data.title}</strong></a>
+        <a class="next" href={`/projects/${next.id}/`}>
+          <span class="mono"><span class="lang-en">next →</span><span class="lang-zh">下一个 →</span></span>
+          <strong>{next.data.title}</strong>
+        </a>
       ) : <span />}
     </nav>
   </article>

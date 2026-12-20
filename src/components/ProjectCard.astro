@@ -2,15 +2,19 @@
 interface Props {
   project: any;
   index: number;
+  zh?: any;
 }
 
-const { project, index } = Astro.props;
+const { project, index, zh } = Astro.props;
 const { title, tagline, topics = [], status, version, tests } = project.data;
 ---
 <a class="card" href={`/projects/${project.id}/`} data-language={project.data.language} data-topics={topics.join(" ")}>
   <span class="idx">{String(index).padStart(2, "0")}</span>
   <h3>{title}</h3>
-  <p>{tagline}</p>
+  <p>
+    <span class="lang-en">{tagline}</span>
+    <span class="lang-zh">{zh?.data?.tagline ?? tagline}</span>
+  </p>
   <div class="chips">
     {topics.slice(0, 4).map((topic: string) => <span class="chip">{topic}</span>)}
   </div>
