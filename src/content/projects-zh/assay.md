@@ -63,11 +63,11 @@ ASSAY_SCIAGENT_DIR=/path/to/sciagent ./assay verify ./my-paper
 ## 图件
 
 <figure>
-  <img src="/figures/assay-arch.png" alt="Assay 架构：claimforge、sciagent、geoveribench、op1-pipeline 四个组件编排成一个 verdict" />
+  <img src="/figures/assay-arch.png" alt="Assay 架构：claimforge、sciagent、geoveribench、op1-pipeline 四个组件编排成一个 verdict">
   <figcaption>四个独立组件保留各自仓库与许可证，Assay 只负责编排与 verdict 协议。</figcaption>
 </figure>
 
 <figure>
-  <img src="/figures/assay-bench.png" alt="Assay 审计基准的 14 个对抗案例结果" />
+  <img src="/figures/assay-bench.png" alt="Assay 审计基准的 14 个对抗案例结果">
   <figcaption>审计基准：14 个案例测“该不该拒绝”，误杀案例保留并记为已知问题。</figcaption>
 </figure>
