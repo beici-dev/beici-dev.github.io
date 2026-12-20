@@ -6,7 +6,7 @@ status: active
 language: Python
 topics: [xrd, clay, mineralogy]
 order: 7
-tests: 14
+tests: 19
 ---
 
 ## 它解决什么问题
@@ -22,8 +22,15 @@ tests: 14
 | `find_peaks(x, y, min_prominence=0.02)` | 局部极大值 + prominence 过滤 |
 | `identify(d_values, treatment)` | 按参考表匹配（air / glycol / heated） |
 | `smectite_expansion(air_d, glycol_d)` | 乙二醇处理前后的峰移 |
+| `classify_treatment(air_d, glycol_d, heated_d)` | 三种处理的组合判读（膨胀 / 收缩 / 稳定峰），带置信度 |
 
-合成图谱的峰回收写在测试里：给定 15 / 10 / 7.15 / 4.26 / 3.34 Å 的峰，`find_peaks` 能找回它们，`identify` 能给出 smectite、illite、kaolinite、quartz。14 个测试覆盖峰位、换算、膨胀判断与这条端到端路径。
+合成图谱的峰回收写在测试里：给定 15 / 10 / 7.15 / 4.26 / 3.34 Å 的峰，`find_peaks` 能找回它们，`identify` 能给出 smectite、illite、kaolinite、quartz。19 个测试覆盖峰位、换算、膨胀判断、处理组合与这条端到端路径。
+
+命令行可一次比较三份图谱（主文件视为空气干燥）：
+
+```bash
+python3 -m clay_xrd air.csv --glycol glycol.csv --heated heated.csv
+```
 
 ## 应用场景
 

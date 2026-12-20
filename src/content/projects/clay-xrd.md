@@ -6,7 +6,7 @@ status: active
 language: Python
 topics: [xrd, clay, mineralogy]
 order: 7
-tests: 14
+tests: 19
 ---
 
 ## Scientific context
@@ -22,13 +22,19 @@ Clay minerals give overlapping reflections, and identification from an oriented 
 | `find_peaks(x, y, min_prominence=0.02)` | Local maxima with prominence filtering |
 | `identify(d_values, treatment)` | Match against reference spacings (air, glycol, heated) |
 | `smectite_expansion(air_d, glycol_d)` | Peak shift after ethylene glycol treatment |
+| `classify_treatment(air_d, glycol_d, heated_d)` | Mineral interpretation from the three treatments, with a confidence level |
 
-A synthetic pattern with peaks at 15, 10, 7.15, 4.26 and 3.34 Å is recovered by the test suite, which also verifies the resulting mineral assignment. Fourteen tests cover peak positions, conversion, expansion behaviour and this end-to-end case.
+A synthetic pattern with peaks at 15, 10, 7.15, 4.26 and 3.34 Å is recovered by the test suite, which also verifies the resulting mineral assignment. Nineteen tests cover peak positions, conversion, expansion behaviour, treatment-combination logic and this end-to-end case.
 
 ## Usage
 
 ```bash
 python3 -m clay_xrd pattern.csv --treatment glycol
+```
+
+```bash
+# Compare air-dried, glycolated and heated patterns in one run
+python3 -m clay_xrd air.csv --glycol glycol.csv --heated heated.csv
 ```
 
 The CSV file requires two columns, `two_theta,intensity`.
