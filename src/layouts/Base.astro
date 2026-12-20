@@ -11,13 +11,18 @@ const {
   description = "Verifiable computation for geochemical data and models.",
 } = Astro.props;
 const path = Astro.url.pathname;
+const suffix = " · beici-dev";
+const fullTitle = title === "beici-dev" ? title : `${title}${suffix}`;
+const pageTitle = fullTitle.length <= 70
+  ? fullTitle
+  : `${title.slice(0, 70 - suffix.length - 1).trimEnd()}…${suffix}`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === "beici-dev" ? title : `${title} · beici-dev`}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f2e3c6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0713" media="(prefers-color-scheme: dark)" />
@@ -26,21 +31,32 @@ const path = Astro.url.pathname;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:site_name" content="beici-dev" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL("/og.png", Astro.site)} />
+    <link rel="canonical" href={Astro.url.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="beici-dev notes" href="/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "beici-dev",
+      url: Astro.site?.href,
+      description,
+    })} />
     <script is:inline>
       const savedTheme = localStorage.getItem("theme");
       if (savedTheme) document.documentElement.dataset.theme = savedTheme;
       const savedLang = localStorage.getItem("lang");
       if (savedLang) document.documentElement.dataset.lang = savedLang;
     </script>
+    <noscript><style>.theme-toggle, .lang-toggle { display: none; }</style></noscript>
   </head>
   <body>
     <a class="skip" href="#content"><span class="lang-en">Skip to content</span><span class="lang-zh">跳到正文</span></a>
     <header class="site-header">
       <a class="wordmark" href="/">beici<span>·</span>dev</a>
-      <nav>
+      <nav aria-label="Main">
         <a href="/projects/" class:list={[{ active: path.startsWith("/projects") }]}><span class="lang-en">projects</span><span class="lang-zh">项目</span></a>
         <a href="/research/" class:list={[{ active: path.startsWith("/research") }]}><span class="lang-en">research</span><span class="lang-zh">研究</span></a>
         <a href="/notes/" class:list={[{ active: path.startsWith("/notes") }]}><span class="lang-en">notes</span><span class="lang-zh">笔记</span></a>
@@ -48,8 +64,8 @@ const path = Astro.url.pathname;
         <a href="https://github.com/beici-dev" rel="me">github ↗</a>
       </nav>
       <div class="header-tools">
-        <button class="lang-toggle" type="button" aria-label="Switch language / 切换语言"><span data-lang-label="en">EN</span> / <span data-lang-label="zh">中</span></button>
-        <button class="theme-toggle" type="button" aria-label="Toggle colour scheme / 切换深浅色" title="Toggle colour scheme">
+        <button class="lang-toggle" type="button" aria-label="Switch language / 切换语言" aria-pressed="false"><span data-lang-label="en">EN</span> / <span data-lang-label="zh">中</span></button>
+        <button class="theme-toggle" type="button" aria-label="Toggle colour scheme / 切换深浅色" aria-pressed="false" title="Toggle colour scheme">
           <span aria-hidden="true">◐</span>
         </button>
       </div>
@@ -63,23 +79,34 @@ const path = Astro.url.pathname;
     </footer>
     <script is:inline>
       const root = document.documentElement;
-      document.querySelector(".theme-toggle")?.addEventListener("click", () => {
-        const current = root.dataset.theme ||
-          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
+      const currentTheme = () => root.dataset.theme ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const themeBtn = document.querySelector(".theme-toggle");
+      const paintTheme = () => {
+        const dark = currentTheme() === "dark";
+        themeBtn?.setAttribute("aria-pressed", String(dark));
+        themeBtn?.setAttribute("title", dark ? "Use light colours" : "Use dark colours");
+      };
+      paintTheme();
+      themeBtn?.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
         root.dataset.theme = next;
         localStorage.setItem("theme", next);
+        paintTheme();
       });
       const langBtn = document.querySelector(".lang-toggle");
+      const currentLang = () => root.dataset.lang === "zh" ? "zh" : "en";
       const paintLang = () => {
-        const lang = root.dataset.lang === "zh" ? "zh" : "en";
+        const lang = currentLang();
+        root.lang = lang === "zh" ? "zh-CN" : "en";
+        langBtn?.setAttribute("aria-pressed", String(lang === "zh"));
         langBtn?.querySelectorAll("[data-lang-label]").forEach((el) => {
           el.classList.toggle("is-active", el.dataset.langLabel === lang);
         });
       };
       paintLang();
       langBtn?.addEventListener("click", () => {
-        const next = root.dataset.lang === "zh" ? "en" : "zh";
+        const next = currentLang() === "zh" ? "en" : "zh";
         root.dataset.lang = next;
         localStorage.setItem("lang", next);
         paintLang();
@@ -98,6 +125,5 @@ const path = Astro.url.pathname;
         pre.appendChild(button);
       }
     </script>
-    <noscript><style>.theme-toggle, .lang-toggle { display: none; }</style></noscript>
   </body>
 </html>

@@ -980,3 +980,37 @@ a.chip:hover { color: var(--accent); }
   .project-nav { grid-template-columns: 1fr; }
   .project-nav .next { text-align: left; align-items: flex-start; }
 }
+
+/* ---------- focus ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+a:focus-visible, button:focus-visible { outline-offset: 4px; }
+.skip:focus-visible { outline-offset: 0; }
+
+/* ---------- mobile performance downgrade ---------- */
+
+@media (max-width: 720px), (pointer: coarse) {
+  body { background-attachment: scroll; }
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+  body::after { opacity: 0.45; }
+  html::before { display: none; }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  :root { --bg: #fff; --fg: #111; }
+  body { background: #fff !important; color: #111; font-size: 11pt; }
+  body::after, html::before { display: none !important; }
+  .site-header nav, .header-tools, .site-footer, .skip, .copy, .project-nav, .chips { display: none !important; }
+  .site-header { position: static; border-bottom: 1px solid #999; }
+  a { color: #111; text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  .project-body { grid-template-columns: 1fr; }
+  .project-aside { position: static; }
+  main { padding: 0; max-width: 100%; }
+}
