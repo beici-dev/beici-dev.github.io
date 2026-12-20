@@ -38,6 +38,21 @@ concept DOI identifies the project; the version DOI identifies one release.
 8. **Verify**: the Zenodo record is Public and Open Access, the creator is
    `beici-dev`, the license is MIT, and the DOI resolves.
 
+## Interim archival identifier without credentials
+
+Software Heritage archives public repositories without any login and issues a
+permanent SWHID:
+
+```powershell
+# request a save (once), then read the latest visit
+curl.exe -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https%3A%2F%2Fgithub.com%2Fbeici-dev%2Fbeici-dev.github.io%2F"
+curl.exe "https://archive.softwareheritage.org/api/1/origin/https%3A%2F%2Fgithub.com%2Fbeici-dev%2Fbeici-dev.github.io/visit/latest/"
+```
+
+Record the `snapshot` field as `swh:1:snp:<hash>` in `README.md` and
+`CITATION.cff`. It is not a DOI, but it is a permanent, resolvable archive of
+the exact commit history and can be cited until Zenodo is available.
+
 ## If the GitHub integration is unavailable
 
 1. Create the release archive:

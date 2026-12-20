@@ -10,6 +10,7 @@ A project site for research software, published at <https://beici-dev.github.io>
 
 - 版本 DOI：待首次发布后回填
 - 概念 DOI：待首次发布后回填
+- 临时归档标识（Software Heritage，无需账号）：`swh:1:snp:b1146f299ebbeb77cf06cd13bffb16899a2b90b6`
 - 元数据：`CITATION.cff`、`.zenodo.json`
 - 发布流程：`docs/RELEASING.md`
 

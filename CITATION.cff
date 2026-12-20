@@ -9,3 +9,7 @@ url: "https://beici-dev.github.io"
 license: MIT
 version: 0.1.0
 # date-released and doi are filled in when a version is archived on Zenodo.
+# Interim archival identifier (Software Heritage snapshot of the repository):
+identifiers:
+  - type: swh
+    value: "swh:1:snp:b1146f299ebbeb77cf06cd13bffb16899a2b90b6"
