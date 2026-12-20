@@ -2,12 +2,24 @@
 
 个人网站：项目索引 + 每个仓库的用法、应用场景与边界。内容优先，不收集访问数据。
 
+A project site for research software, published at <https://beici-dev.github.io>.
+
+## 引用与归档 / Citation and archiving
+
+每发布一个版本都会归档到 Zenodo 并获得 DOI；概念 DOI 指向全部版本。
+
+- 版本 DOI：待首次发布后回填
+- 概念 DOI：待首次发布后回填
+- 元数据：`CITATION.cff`、`.zenodo.json`
+- 发布流程：`docs/RELEASING.md`
+
 ## 本地开发
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # 输出到 dist/
+npm run check    # 构建 + HTML 校验 + axe 无障碍 + 链接检查
 ```
 
 ## 结构
@@ -17,7 +29,8 @@ npm run build    # 输出到 dist/
 - `src/data/repos.json`：GitHub 公开元数据快照（star、fork、issue、最近推送、许可证）。
 - `src/pages/`：首页、项目索引、项目详情、Research、Notes、About。
 - `src/styles/global.css`：设计系统（纸面质感、衬线正文、深浅色自动切换）。
-- `.github/workflows/deploy.yml`：推送到 `main` 后自动部署 GitHub Pages。
+- `.github/workflows/deploy.yml`：推送到 `main` 后自动部署 GitHub Pages（含 HTML 校验、axe 无障碍与链接检查）。
+- `docs/`：发布流程（RELEASING）、维护清单（MAINTENANCE）与审计记录（AUDIT-2026-12）。
 
 ## GitHub 元数据
 
