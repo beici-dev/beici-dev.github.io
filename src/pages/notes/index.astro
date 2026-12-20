@@ -1,5 +1,9 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const notes = (await getCollection("notes")).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <Base title="Notes" description="beici-dev 的技术笔记与发布记录。">
   <header class="page-head">
@@ -7,6 +11,13 @@ import Base from "../layouts/Base.astro";
     <h1>Notes</h1>
   </header>
   <ul class="notes">
+    {notes.map((note) => (
+      <li>
+        <span class="date">{fmt(note.data.date)}</span>
+        <span><a href={`/notes/${note.id}/`}>{note.data.title}</a></span>
+        <span class="mono">{note.data.lang}</span>
+      </li>
+    ))}
     <li>
       <span class="date">2026-12-19</span>
       <span><a href="https://dev.to/beicidev/assay-treating-refusal-as-the-deliverable-of-a-research-workflow-3oca">Assay: treating refusal as the deliverable of a research workflow</a></span>
