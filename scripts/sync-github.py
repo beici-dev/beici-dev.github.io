@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "data" / "repos.json"
@@ -38,8 +38,14 @@ def main() -> int:
             "pushed_at": d.get("pushed_at"),
             "archived": d.get("archived", False),
         }
+    tz = timezone(timedelta(hours=8))
+    pushed = [r["pushed_at"] for r in repos.values() if r.get("pushed_at")]
+    latest = (datetime.fromisoformat(max(pushed).replace("Z", "+00:00"))
+              .astimezone(tz).date().isoformat()) if pushed else ""
     payload = {
         "synced_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "repo_count": len(repos),
+        "latest_push_date": latest,
         "repos": repos,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
