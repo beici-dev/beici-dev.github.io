@@ -1,6 +1,21 @@
 {
-  "synced_at": "2026-12-20T14:46:31+00:00",
+  "synced_at": "2026-12-25T05:20:43+08:00",
+  "repo_count": 31,
+  "latest_push_date": "2026-12-25",
   "repos": {
+    ".github": {
+      "full_name": "beici-dev/.github",
+      "description": "Organisation-level community health defaults for beici-dev repositories",
+      "html_url": "https://github.com/beici-dev/.github",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "license": "",
+      "pushed_at": "2026-12-21T03:08:44Z",
+      "archived": false
+    },
     "assay": {
       "full_name": "beici-dev/assay",
       "description": "",
@@ -11,7 +26,7 @@
       "forks": 0,
       "open_issues": 1,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:16:41Z",
+      "pushed_at": "2026-12-21T03:39:56Z",
       "archived": false
     },
     "bc-prospectivity": {
@@ -65,7 +80,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:34:31Z",
+      "pushed_at": "2026-12-21T02:22:03Z",
       "archived": false
     },
     "beici-dev": {
@@ -83,7 +98,7 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "license": null,
+      "license": "",
       "pushed_at": "2026-12-18T18:15:04Z",
       "archived": false
     },
@@ -96,8 +111,47 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "license": null,
-      "pushed_at": "2026-12-20T14:42:07Z",
+      "license": "MIT",
+      "pushed_at": "2026-12-21T03:39:54Z",
+      "archived": false
+    },
+    "blood-deck-gate": {
+      "full_name": "beici-dev/blood-deck-gate",
+      "description": "",
+      "html_url": "https://github.com/beici-dev/blood-deck-gate",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "license": "MIT",
+      "pushed_at": "2026-12-24T20:00:19Z",
+      "archived": false
+    },
+    "blood-paper-gate": {
+      "full_name": "beici-dev/blood-paper-gate",
+      "description": "",
+      "html_url": "https://github.com/beici-dev/blood-paper-gate",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-24T20:00:08Z",
+      "archived": false
+    },
+    "blood-site": {
+      "full_name": "beici-dev/blood-site",
+      "description": "",
+      "html_url": "https://github.com/beici-dev/blood-site",
+      "language": "CSS",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-12-24T20:46:57Z",
       "archived": false
     },
     "cd-isotope": {
@@ -110,7 +164,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-19T14:22:17Z",
+      "pushed_at": "2026-12-21T03:09:41Z",
       "archived": false
     },
     "claimforge": {
@@ -145,7 +199,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:39:06Z",
+      "pushed_at": "2026-12-21T03:09:46Z",
       "archived": false
     },
     "coda-lite": {
@@ -158,7 +212,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:32:19Z",
+      "pushed_at": "2026-12-21T02:22:12Z",
       "archived": false
     },
     "fe-mn-sedchem": {
@@ -183,8 +237,8 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "license": null,
-      "pushed_at": "2026-12-19T15:57:08Z",
+      "license": "MIT",
+      "pushed_at": "2026-12-21T02:22:31Z",
       "archived": false
     },
     "geoveribench": {
@@ -240,7 +294,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:19:20Z",
+      "pushed_at": "2026-12-21T03:09:50Z",
       "archived": false
     },
     "lims-lite": {
@@ -253,14 +307,14 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:42:19Z",
+      "pushed_at": "2026-12-21T03:09:55Z",
       "archived": false
     },
     "llama-ci-probe": {
       "full_name": "beici-dev/llama-ci-probe",
       "description": "Build-and-measure harness for llama.cpp patches on free GitHub Actions runners",
       "html_url": "https://github.com/beici-dev/llama-ci-probe",
-      "language": null,
+      "language": "",
       "topics": [
         "benchmark",
         "build-tools",
@@ -287,7 +341,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:23:13Z",
+      "pushed_at": "2026-12-21T03:09:59Z",
       "archived": false
     },
     "minform": {
@@ -383,7 +437,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-20T13:37:07Z",
+      "pushed_at": "2026-12-21T03:10:07Z",
       "archived": false
     },
     "sciagent": {
@@ -396,7 +450,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "Apache-2.0",
-      "pushed_at": "2026-12-19T13:53:16Z",
+      "pushed_at": "2026-12-21T02:32:29Z",
       "archived": false
     },
     "sedchem": {
@@ -433,7 +487,7 @@
       "forks": 0,
       "open_issues": 0,
       "license": "MIT",
-      "pushed_at": "2026-12-19T15:50:24Z",
+      "pushed_at": "2026-12-21T03:10:12Z",
       "archived": false
     },
     "spatial-cv-lab": {
