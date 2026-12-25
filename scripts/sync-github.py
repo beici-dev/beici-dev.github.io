@@ -25,6 +25,8 @@ def main() -> int:
     for item in sorted(listed, key=lambda r: r["name"]):
         name = item["name"]
         d = json.loads(run("gh", "api", f"repos/beici-dev/{name}"))
+        if d.get("private"):
+            continue  # 防御：即使列表与详情之间可见性变化，也不写入私有仓库元数据
         repos[name] = {
             "full_name": d["full_name"],
             "description": d.get("description") or "",
