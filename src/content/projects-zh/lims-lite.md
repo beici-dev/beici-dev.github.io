@@ -29,7 +29,7 @@ tests: 8
 ./lims export lab.db --out measurements.csv
 ```
 
-坐标存在单独的 `sample_location` 表里，导出默认不含；只有显式 `--include-location` 才会带出。8 个测试（全部通过 CLI 子进程）覆盖登记、导出、QC、链式保管与一条端到端流程。
+坐标存在单独的 `sample_location` 表里，导出默认不含；只有显式 `--include-location` 才会带出。示例中的坐标与地区为占位符，非真实样品位置。8 个测试（全部通过 CLI 子进程）覆盖登记、导出、QC、链式保管与一条端到端流程。
 
 ## 应用场景
 
