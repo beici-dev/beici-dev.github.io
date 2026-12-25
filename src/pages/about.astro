@@ -5,7 +5,17 @@ import Base from "../layouts/Base.astro";
   <header class="page-head">
     <p class="eyebrow"><span class="lang-en">about</span><span class="lang-zh">关于</span></p>
     <h1>beici-dev</h1>
+    <p class="lede">
+      <span class="lang-en">
+        Research software and open data for isotope geochemistry, sedimentology and verifiable
+        computation.
+      </span>
+      <span class="lang-zh">
+        面向同位素地球化学、沉积学与可验证计算的研究软件与开放数据。
+      </span>
+    </p>
   </header>
+
   <div class="prose">
     <p>
       <span class="lang-en">
@@ -30,6 +40,47 @@ import Base from "../layouts/Base.astro";
         成分数据分析、黏土 XRD 峰识别，以及手稿数字 claim 的审计层。
       </span>
     </p>
+
+    <h2><span class="lang-en">Principles</span><span class="lang-zh">原则</span></h2>
+    <ol>
+      <li>
+        <span class="lang-en">
+          <strong>Provenance over authority.</strong> A number is accepted only when it can be traced
+          to the result file that produced it.
+        </span>
+        <span class="lang-zh">
+          <strong>出处先于权威。</strong> 数字只有能追溯到产生它的结果文件，才被接受。
+        </span>
+      </li>
+      <li>
+        <span class="lang-en">
+          <strong>Denominators in full.</strong> Evaluation schemes and denominators are reported
+          completely, including the runs that failed.
+        </span>
+        <span class="lang-zh">
+          <strong>分母完整。</strong> 评估方案与分母完整报告，包括失败的那几次运行。
+        </span>
+      </li>
+      <li>
+        <span class="lang-en">
+          <strong>Missing rather than imputed.</strong> Quantities that cannot be determined are left
+          missing, never silently filled in.
+        </span>
+        <span class="lang-zh">
+          <strong>宁可缺失，也不填补。</strong> 无法确定的量保持缺失，绝不悄悄补值。
+        </span>
+      </li>
+      <li>
+        <span class="lang-en">
+          <strong>Limits stated.</strong> Every tool documents the conditions under which it should
+          not be used.
+        </span>
+        <span class="lang-zh">
+          <strong>边界写清。</strong> 每个工具都写明不适用的情况。
+        </span>
+      </li>
+    </ol>
+
     <p>
       <span class="lang-en">
         All source code is available on <a href="https://github.com/beici-dev">GitHub</a>. Questions,
@@ -41,7 +92,8 @@ import Base from "../layouts/Base.astro";
         issue tracker。本站不收集分析数据，也不设置 cookie。
       </span>
     </p>
-    <h2>Contact</h2>
+
+    <h2><span class="lang-en">Contact</span><span class="lang-zh">联系</span></h2>
     <p>
       <span class="lang-en">
         For research collaboration, data corrections or reproducible bug reports, use the public
@@ -52,7 +104,8 @@ import Base from "../layouts/Base.astro";
         <a href="https://github.com/beici-dev">GitHub 仓库</a>的公开 issue 提出。
       </span>
     </p>
-    <h2>Colophon</h2>
+
+    <h2><span class="lang-en">Colophon</span><span class="lang-zh">版式</span></h2>
     <p>
       <span class="lang-en">
         The site is built with Astro and deployed on GitHub Pages. Repository metadata (stars, forks,
